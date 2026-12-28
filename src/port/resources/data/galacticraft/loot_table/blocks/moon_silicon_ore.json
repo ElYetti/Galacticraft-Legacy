@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "galacticraft:moon_silicon_ore"
+          "name": "galacticraft:raw_silicon"
         }
       ],
       "conditions": [
