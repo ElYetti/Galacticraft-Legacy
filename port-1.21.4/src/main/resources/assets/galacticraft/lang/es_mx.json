@@ -3,5 +3,6 @@
   "block.galacticraft.launch_pad": "Plataforma de lanzamiento",
   "item.galacticraft.titanium_ingot": "Lingote de titanio",
   "item.galacticraft.desh_ingot": "Lingote de desh",
-  "item.galacticraft.oxygen_tank": "Tanque de oxígeno"
+  "item.galacticraft.oxygen_tank": "Tanque de oxígeno",
+  "message.galacticraft.oxygen_status": "Energía: %1$s FE | Oxígeno: %2$s unidades"
 }
