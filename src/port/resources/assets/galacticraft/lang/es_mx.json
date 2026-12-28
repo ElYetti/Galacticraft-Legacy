@@ -38,5 +38,6 @@
   "message.galacticraft.rocket_launched": "¡Cohete de nivel 1 lanzado! La representación del vuelo es una versión preliminar",
   "message.galacticraft.launch_failed": "No se pudo generar el cohete; se devolvió el combustible",
   "hud.galacticraft.pressurized": "Habitación presurizada",
-  "hud.galacticraft.suit": "Oxígeno del traje"
+  "hud.galacticraft.suit": "Oxígeno del traje",
+  "message.galacticraft.unsupported_dimension": "Los cohetes de nivel 1 solo pueden despegar desde el Mundo principal o la Luna"
 }
