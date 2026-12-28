@@ -4,8 +4,11 @@
   "block.galacticraft.oxygen_generator": "Generador de oxígeno",
   "item.galacticraft.titanium_ingot": "Lingote de titanio",
   "item.galacticraft.desh_ingot": "Lingote de desh",
-  "item.galacticraft.oxygen_tank": "Tanque de oxígeno"
-  ,"itemGroup.galacticraft": "Galacticraft",
+  "item.galacticraft.oxygen_tank": "Tanque de oxígeno",
+  "itemGroup.galacticraft": "Galacticraft",
   "block.galacticraft.solar_panel": "Panel solar",
-  "block.galacticraft.energy_storage": "Batería de energía"
+  "block.galacticraft.energy_storage": "Batería de energía",
+  "message.galacticraft.tank_full": "El tanque de oxígeno está lleno",
+  "message.galacticraft.generator_empty": "El generador de oxígeno está vacío",
+  "message.galacticraft.tank_filled": "Oxígeno: %1$s / %2$s"
 }
