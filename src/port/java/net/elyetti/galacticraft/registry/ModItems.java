@@ -3,6 +3,7 @@ package net.elyetti.galacticraft.registry;
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.item.OxygenTankItem;
 import net.elyetti.galacticraft.item.RocketFuelItem;
+import net.elyetti.galacticraft.item.Tier1RocketItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -21,7 +22,7 @@ public final class ModItems {
     public static final RegistryObject<Item> ROCKET_ENGINE = ITEMS.register("rocket_engine", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ROCKET_FINS = ITEMS.register("rocket_fins", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ROCKET_NOSE_CONE = ITEMS.register("rocket_nose_cone", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> TIER1_ROCKET = ITEMS.register("tier1_rocket", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> TIER1_ROCKET = ITEMS.register("tier1_rocket", () -> new Tier1RocketItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> ROCKET_FUEL = ITEMS.register("rocket_fuel",
             () -> new RocketFuelItem(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> OXYGEN_TANK = ITEMS.register("oxygen_tank", () -> new OxygenTankItem(new Item.Properties()));
