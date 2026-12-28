@@ -25,6 +25,18 @@ public final class RocketLaunchPadBlockEntity extends BlockEntity {
         return rocketLoaded;
     }
 
+    public boolean isReadyForLaunch() {
+        return rocketLoaded && storedFuel >= FUEL_PER_CANISTER;
+    }
+
+    /** Atomically reserves one canister of fuel for a launch attempt. */
+    public boolean consumeLaunchFuel() {
+        if (!isReadyForLaunch()) return false;
+        storedFuel -= FUEL_PER_CANISTER;
+        setChanged();
+        return true;
+    }
+
     public boolean loadRocket() {
         if (rocketLoaded) return false;
         rocketLoaded = true;
@@ -60,7 +72,10 @@ public final class RocketLaunchPadBlockEntity extends BlockEntity {
     public void showFuelStatus(Player player) {
         if (player != null) {
             player.displayClientMessage(Component.translatable(
-                    "message.galacticraft.launch_pad_fuel", storedFuel, FUEL_CAPACITY), true);
+                    "message.galacticraft.launch_pad_status", storedFuel, FUEL_CAPACITY,
+                    Component.translatable(rocketLoaded
+                            ? "message.galacticraft.rocket_present"
+                            : "message.galacticraft.rocket_missing")), true);
         }
     }
 
