@@ -25,5 +25,7 @@
   "item.galacticraft.rocket_fins": "Aletas de cohete",
   "item.galacticraft.rocket_nose_cone": "Punta de cohete",
   "item.galacticraft.tier1_rocket": "Cohete de nivel 1",
-  "item.galacticraft.rocket_fuel": "Combustible para cohetes"
+  "item.galacticraft.rocket_fuel": "Combustible para cohetes",
+  "message.galacticraft.launch_pad_fuel": "Combustible de la plataforma: %1$s / %2$s",
+  "message.galacticraft.launch_pad_full": "El depósito de combustible de la plataforma está lleno"
 }
