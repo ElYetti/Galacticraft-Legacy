@@ -26,8 +26,10 @@ public final class RocketFuelItem extends Item {
 
         int accepted = launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
         if (accepted <= 0) {
-            context.getPlayer().displayClientMessage(
-                    Component.translatable("message.galacticraft.launch_pad_full"), true);
+            if (context.getPlayer() != null) {
+                context.getPlayer().displayClientMessage(
+                        Component.translatable("message.galacticraft.launch_pad_full"), true);
+            }
             return InteractionResult.CONSUME;
         }
 
