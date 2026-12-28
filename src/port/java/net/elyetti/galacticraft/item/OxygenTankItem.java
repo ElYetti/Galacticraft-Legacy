@@ -53,6 +53,20 @@ public final class OxygenTankItem extends Item {
         return 0x35C9FF;
     }
 
+    public static int extractOxygen(ItemStack stack, int amount) {
+        if (amount <= 0 || stack.isEmpty()) return 0;
+        int stored = getStoredOxygen(stack);
+        int extracted = Math.min(stored, amount);
+        if (extracted > 0) {
+            int remaining = stored - extracted;
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
+                if (remaining <= 0) tag.remove(OXYGEN_KEY);
+                else tag.putInt(OXYGEN_KEY, remaining);
+            });
+        }
+        return extracted;
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
