@@ -36,5 +36,7 @@
   "message.galacticraft.launch_not_ready": "Launch not ready: install a Tier 1 rocket and add at least 1,000 fuel",
   "message.galacticraft.launch_ready": "Launch checks passed. Rocket and fuel are ready",
   "message.galacticraft.rocket_launched": "Tier 1 rocket launched! Flight visuals are an early prototype",
-  "message.galacticraft.launch_failed": "The rocket could not be spawned; fuel was refunded"
+  "message.galacticraft.launch_failed": "The rocket could not be spawned; fuel was refunded",
+  "hud.galacticraft.pressurized": "Room pressurized",
+  "hud.galacticraft.suit": "Suit oxygen"
 }
