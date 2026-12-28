@@ -28,6 +28,8 @@ public final class ModBlocks {
             () -> new SolarPanelBlock(BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL)));
     public static final RegistryObject<Block> ENERGY_STORAGE = BLOCKS.register("energy_storage",
             () -> new EnergyStorageBlock(BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.METAL)));
+    public static final RegistryObject<Block> MOON_BASALT = BLOCKS.register("moon_basalt",
+            () -> new Block(BlockBehaviour.Properties.of().strength(2.2F).sound(SoundType.STONE)));
     public static final RegistryObject<Block> MOON_DUST = BLOCKS.register("moon_dust",
             () -> new MoonDustBlock(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.SAND)));
 
