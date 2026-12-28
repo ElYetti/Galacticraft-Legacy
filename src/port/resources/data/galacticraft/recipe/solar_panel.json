@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "IRI",
+    " I "
+  ],
+  "key": {
+    "G": { "item": "minecraft:light_blue_stained_glass" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:redstone" }
+  },
+  "result": {
+    "id": "galacticraft:solar_panel",
+    "count": 1
+  }
+}
