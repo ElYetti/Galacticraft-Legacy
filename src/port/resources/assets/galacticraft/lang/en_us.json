@@ -16,5 +16,6 @@
   "tooltip.galacticraft.oxygen": "Oxygen: %1$s / %2$s",
   "hud.galacticraft.oxygen": "Oxygen: %1$s / %2$s",
   "block.galacticraft.moon_dust": "Moon Dust",
-  "block.galacticraft.moon_basalt": "Moon Basalt"
+  "block.galacticraft.moon_basalt": "Moon Basalt",
+  "block.galacticraft.moon_silicon_ore": "Lunar Silicon Ore"
 }
