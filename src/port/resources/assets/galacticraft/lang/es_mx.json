@@ -19,5 +19,5 @@
   "block.galacticraft.moon_basalt": "Basalto lunar",
   "block.galacticraft.moon_silicon_ore": "Mineral lunar de silicio",
   "item.galacticraft.raw_silicon": "Silicio en bruto",
-  "item.galacticraft.silicon_ingot": "Lingote de silicio"
+  "item.galacticraft.silicon_ingot": "Lingote de silicio",\n  "item.galacticraft.rocket_engine": "Motor de cohete",\n  "item.galacticraft.rocket_fins": "Aletas de cohete"
 }
