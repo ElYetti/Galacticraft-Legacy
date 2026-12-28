@@ -3,7 +3,6 @@ package net.elyetti.galacticraft.block;
 import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
 import net.elyetti.galacticraft.registry.ModEntities;
 import net.elyetti.galacticraft.entity.Tier1RocketEntity;
-import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.network.chat.Component;
@@ -48,10 +47,8 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
         }
 
         Tier1RocketEntity rocket = new Tier1RocketEntity(ModEntities.TIER1_ROCKET.get(), level);
-        rocket.setItem(ModItems.TIER1_ROCKET.get().getDefaultInstance());
         rocket.setPos(pos.getX() + 0.5D, pos.getY() + 1.1D, pos.getZ() + 0.5D);
         rocket.setNoGravity(true);
-        
 
         if (level.addFreshEntity(rocket)) {
             player.startRiding(rocket);
