@@ -20,11 +20,7 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Bounded room search for the first pressurization prototype.
- * An area is rejected if the search reaches an unloaded chunk or exceeds
- * the configured volume; neither case is treated as a sealed room.
- */
+/** Bounded room search for the first pressurization prototype. */
 public final class RoomOxygenManager {
     private static final int MAX_ROOM_BLOCKS = 512;
     private static final long CACHE_TICKS = 20L;
@@ -32,9 +28,28 @@ public final class RoomOxygenManager {
 
     private RoomOxygenManager() {}
 
+    public static boolean isPlayerInSealedRoom(Player player) {
+        if (!(player.level() instanceof ServerLevel level)) return false;
+        return getRoom(level, player).sealed();
+    }
+
     public static boolean tryConsumeRoomOxygen(Player player) {
         if (!(player.level() instanceof ServerLevel level)) return false;
+        CachedRoom room = getRoom(level, player);
+        if (!room.sealed()) return false;
 
+        for (BlockPos generatorPos : room.generators()) {
+            if (!level.hasChunkAt(generatorPos)) continue;
+            BlockEntity blockEntity = level.getBlockEntity(generatorPos);
+            if (blockEntity instanceof OxygenGeneratorBlockEntity generator
+                    && generator.removeOxygen(1) == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static CachedRoom getRoom(ServerLevel level, Player player) {
         UUID playerId = player.getUUID();
         BlockPos playerPosition = player.blockPosition();
         CachedRoom room = ROOM_CACHE.get(playerId);
@@ -45,17 +60,7 @@ public final class RoomOxygenManager {
             room = scanRoom(level, playerPosition);
             ROOM_CACHE.put(playerId, room);
         }
-
-        if (!room.sealed()) return false;
-        for (BlockPos generatorPos : room.generators()) {
-            if (!level.hasChunkAt(generatorPos)) continue;
-            BlockEntity blockEntity = level.getBlockEntity(generatorPos);
-            if (blockEntity instanceof OxygenGeneratorBlockEntity generator
-                    && generator.removeOxygen(1) == 1) {
-                return true;
-            }
-        }
-        return false;
+        return room;
     }
 
     private static CachedRoom scanRoom(ServerLevel level, BlockPos origin) {
@@ -88,10 +93,7 @@ public final class RoomOxygenManager {
                     generators.add(next);
                     continue;
                 }
-
-                if (!isAirtight(level, next)) {
-                    pending.add(next);
-                }
+                if (!isAirtight(level, next)) pending.add(next);
             }
         }
 
@@ -102,11 +104,9 @@ public final class RoomOxygenManager {
     private static boolean isAirtight(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (state.isAir()) return false;
-
         if (state.hasProperty(DoorBlock.OPEN)) return !state.getValue(DoorBlock.OPEN);
         if (state.hasProperty(TrapDoorBlock.OPEN)) return !state.getValue(TrapDoorBlock.OPEN);
         if (state.hasProperty(FenceGateBlock.OPEN)) return !state.getValue(FenceGateBlock.OPEN);
-
         for (Direction direction : Direction.values()) {
             if (!state.isFaceSturdy(level, pos, direction)) return false;
         }
