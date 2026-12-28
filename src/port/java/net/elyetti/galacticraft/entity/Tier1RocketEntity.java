@@ -4,6 +4,9 @@ import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -44,6 +47,22 @@ public final class Tier1RocketEntity extends ItemEntity {
     @Override
     public void tick() {
         setNoGravity(true);
+        if (level().isClientSide && !descending && remainingFuel > 0) {
+            double nozzleX = getX();
+            double nozzleY = getY() - 0.65D;
+            double nozzleZ = getZ();
+            level().addParticle(ParticleTypes.FLAME,
+                    nozzleX + (random.nextDouble() - 0.5D) * 0.18D,
+                    nozzleY,
+                    nozzleZ + (random.nextDouble() - 0.5D) * 0.18D,
+                    (random.nextDouble() - 0.5D) * 0.025D, -0.08D,
+                    (random.nextDouble() - 0.5D) * 0.025D);
+            if (tickCount % 3 == 0) {
+                level().addParticle(ParticleTypes.SMOKE,
+                        nozzleX, nozzleY - 0.12D, nozzleZ,
+                        0.0D, -0.035D, 0.0D);
+            }
+        }
         if (!level().isClientSide) {
             Player pilot = getPassengers().isEmpty() ? null
                     : getPassengers().get(0) instanceof Player player ? player : null;
@@ -60,6 +79,11 @@ public final class Tier1RocketEntity extends ItemEntity {
                 }
                 setYRot(pilot.getYRot());
                 setYHeadRot(pilot.getYRot());
+            }
+
+            if (!descending && remainingFuel > 0 && tickCount % 20 == 0) {
+                level().playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH,
+                        SoundSource.PLAYERS, 0.45F, 0.75F + random.nextFloat() * 0.15F);
             }
 
             if (!descending) {
