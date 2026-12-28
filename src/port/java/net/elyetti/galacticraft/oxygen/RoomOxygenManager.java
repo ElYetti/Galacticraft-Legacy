@@ -1,0 +1,116 @@
+package net.elyetti.galacticraft.oxygen;
+
+import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Queue;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Bounded room search for the first pressurization prototype.
+ * An area is rejected if the search reaches an unloaded chunk or exceeds
+ * the configured volume; neither case is treated as a sealed room.
+ */
+public final class RoomOxygenManager {
+    private static final int MAX_ROOM_BLOCKS = 512;
+    private static final long CACHE_TICKS = 20L;
+    private static final Map<UUID, CachedRoom> ROOM_CACHE = new HashMap<>();
+
+    private RoomOxygenManager() {}
+
+    public static boolean tryConsumeRoomOxygen(Player player) {
+        if (!(player.level() instanceof ServerLevel level)) return false;
+
+        UUID playerId = player.getUUID();
+        CachedRoom room = ROOM_CACHE.get(playerId);
+        if (room == null || room.dimension() != level.dimension()
+                || level.getGameTime() >= room.expiresAt()) {
+            room = scanRoom(level, player.blockPosition());
+            ROOM_CACHE.put(playerId, room);
+        }
+
+        if (!room.sealed()) return false;
+        for (BlockPos generatorPos : room.generators()) {
+            if (!level.hasChunkAt(generatorPos)) continue;
+            BlockEntity blockEntity = level.getBlockEntity(generatorPos);
+            if (blockEntity instanceof OxygenGeneratorBlockEntity generator
+                    && generator.removeOxygen(1) == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static CachedRoom scanRoom(ServerLevel level, BlockPos origin) {
+        long expiresAt = level.getGameTime() + CACHE_TICKS;
+        if (!level.hasChunkAt(origin) || isAirtight(level, origin)) {
+            return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+        }
+
+        Queue<BlockPos> pending = new ArrayDeque<>();
+        Set<BlockPos> visited = new HashSet<>();
+        Set<BlockPos> generators = new HashSet<>();
+        pending.add(origin.immutable());
+
+        while (!pending.isEmpty()) {
+            BlockPos current = pending.remove();
+            if (!visited.add(current)) continue;
+            if (visited.size() > MAX_ROOM_BLOCKS) {
+                return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+            }
+
+            for (Direction direction : Direction.values()) {
+                BlockPos next = current.relative(direction).immutable();
+                if (visited.contains(next)) continue;
+                if (!level.hasChunkAt(next)) {
+                    return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+                }
+
+                BlockEntity blockEntity = level.getBlockEntity(next);
+                if (blockEntity instanceof OxygenGeneratorBlockEntity) {
+                    generators.add(next);
+                    continue;
+                }
+
+                if (!isAirtight(level, next)) {
+                    pending.add(next);
+                }
+            }
+        }
+
+        return new CachedRoom(level.dimension(), expiresAt, true,
+                List.copyOf(generators));
+    }
+
+    private static boolean isAirtight(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.isAir()) return false;
+
+        if (state.hasProperty(DoorBlock.OPEN)) return !state.getValue(DoorBlock.OPEN);
+        if (state.hasProperty(TrapDoorBlock.OPEN)) return !state.getValue(TrapDoorBlock.OPEN);
+        if (state.hasProperty(FenceGateBlock.OPEN)) return !state.getValue(FenceGateBlock.OPEN);
+
+        for (Direction direction : Direction.values()) {
+            if (!state.isFaceSturdy(level, pos, direction)) return false;
+        }
+        return true;
+    }
+
+    private record CachedRoom(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,
+                              long expiresAt, boolean sealed, List<BlockPos> generators) {}
+}
