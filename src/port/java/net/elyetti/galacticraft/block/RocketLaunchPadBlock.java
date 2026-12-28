@@ -4,7 +4,6 @@ import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
 import net.elyetti.galacticraft.registry.ModEntities;
 import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -28,7 +27,7 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
