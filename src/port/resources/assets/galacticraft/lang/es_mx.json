@@ -27,5 +27,10 @@
   "item.galacticraft.tier1_rocket": "Cohete de nivel 1",
   "item.galacticraft.rocket_fuel": "Combustible para cohetes",
   "message.galacticraft.launch_pad_fuel": "Combustible de la plataforma: %1$s / %2$s",
-  "message.galacticraft.launch_pad_full": "El depósito de combustible de la plataforma está lleno"
+  "message.galacticraft.launch_pad_full": "El depósito de combustible de la plataforma está lleno",
+  "message.galacticraft.launch_pad_status": "Combustible de plataforma: %1$s / %2$s | Cohete: %3$s",
+  "message.galacticraft.rocket_present": "instalado",
+  "message.galacticraft.rocket_missing": "no instalado",
+  "message.galacticraft.launch_pad_occupied": "Ya hay un cohete instalado en esta plataforma",
+  "message.galacticraft.rocket_installed": "Cohete de nivel 1 instalado en la plataforma"
 }
