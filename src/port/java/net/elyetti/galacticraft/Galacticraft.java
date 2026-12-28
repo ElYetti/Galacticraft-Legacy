@@ -4,6 +4,7 @@ import net.elyetti.galacticraft.registry.ModBlocks;
 import net.elyetti.galacticraft.registry.ModBlockEntities;
 import net.elyetti.galacticraft.registry.ModCreativeTabs;
 import net.elyetti.galacticraft.registry.ModItems;
+import net.elyetti.galacticraft.registry.ModEntities;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -17,6 +18,7 @@ public final class Galacticraft {
         ModBlocks.BLOCKS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModEntities.ENTITY_TYPES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
     }
 }
