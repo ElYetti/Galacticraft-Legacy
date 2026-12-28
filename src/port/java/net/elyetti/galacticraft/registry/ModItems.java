@@ -33,6 +33,8 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.SOLAR_PANEL.get(), new Item.Properties()));
     public static final RegistryObject<Item> ENERGY_STORAGE = ITEMS.register("energy_storage",
             () -> new BlockItem(ModBlocks.ENERGY_STORAGE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MOON_BASALT = ITEMS.register("moon_basalt",
+            () -> new BlockItem(ModBlocks.MOON_BASALT.get(), new Item.Properties()));
     public static final RegistryObject<Item> MOON_DUST = ITEMS.register("moon_dust",
             () -> new BlockItem(ModBlocks.MOON_DUST.get(), new Item.Properties()));
 
