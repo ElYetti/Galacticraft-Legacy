@@ -11,7 +11,7 @@
         "max_inclusive": 14
       }
     },
-    "half_height": 2,
+    "half_height": 3,
     "targets": [
       {
         "predicate_type": "minecraft:matching_blocks",
