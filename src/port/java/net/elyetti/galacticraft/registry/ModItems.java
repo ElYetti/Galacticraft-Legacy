@@ -14,6 +14,8 @@ public final class ModItems {
 
     public static final RegistryObject<Item> TITANIUM_INGOT =
             ITEMS.register("titanium_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RAW_TITANIUM =
+            ITEMS.register("raw_titanium", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DESH_INGOT =
             ITEMS.register("desh_ingot", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> OXYGEN_TANK =
@@ -23,6 +25,8 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.MOON_STONE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MARS_ROCK = ITEMS.register("mars_rock",
             () -> new BlockItem(ModBlocks.MARS_ROCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_ORE = ITEMS.register("titanium_ore",
+            () -> new BlockItem(ModBlocks.TITANIUM_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> OXYGEN_GENERATOR = ITEMS.register("oxygen_generator",
             () -> new BlockItem(ModBlocks.OXYGEN_GENERATOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> SOLAR_PANEL = ITEMS.register("solar_panel",
