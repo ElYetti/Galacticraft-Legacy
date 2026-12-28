@@ -49,6 +49,8 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.MOON_BASALT.get(), new Item.Properties()));
     public static final RegistryObject<Item> MOON_DUST = ITEMS.register("moon_dust",
             () -> new BlockItem(ModBlocks.MOON_DUST.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ROCKET_LAUNCH_PAD = ITEMS.register("rocket_launch_pad",
+            () -> new BlockItem(ModBlocks.ROCKET_LAUNCH_PAD.get(), new Item.Properties()));
 
     private ModItems() {}
 }
