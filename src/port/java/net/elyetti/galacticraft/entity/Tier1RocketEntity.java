@@ -1,14 +1,13 @@
 package net.elyetti.galacticraft.entity;
 
+import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
 
 /**
- * First rideable tier-one rocket implementation.
- *
- * It deliberately reuses vanilla item rendering for this milestone, but is now
- * a dedicated entity that can carry a player instead of a loose dropped item.
+ * Dedicated entity for the tier-one rocket prototype.
+ * The item renderer is still used as a temporary visual until the custom model is added.
  */
 public final class Tier1RocketEntity extends ItemEntity {
     private static final double ASCENT_SPEED = 0.12D;
@@ -16,6 +15,7 @@ public final class Tier1RocketEntity extends ItemEntity {
 
     public Tier1RocketEntity(EntityType<? extends ItemEntity> entityType, Level level) {
         super(entityType, level);
+        setItem(ModItems.TIER1_ROCKET.get().getDefaultInstance());
         setNoGravity(true);
         setPickUpDelay(32767);
     }
@@ -35,7 +35,7 @@ public final class Tier1RocketEntity extends ItemEntity {
     }
 
     @Override
-    protected double getPassengersRidingOffset() {
+    public double getPassengersRidingOffset() {
         return 1.65D;
     }
 }
