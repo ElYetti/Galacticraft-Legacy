@@ -1,0 +1,30 @@
+package net.elyetti.galacticraft.registry;
+
+import net.elyetti.galacticraft.Galacticraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModCreativeTabs {
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(ForgeRegistries.CREATIVE_MODE_TABS, Galacticraft.MOD_ID);
+
+    public static final RegistryObject<CreativeModeTab> GALACTICRAFT = TABS.register("galacticraft",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.galacticraft"))
+                    .icon(() -> new ItemStack(ModItems.TITANIUM_INGOT.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.TITANIUM_INGOT.get());
+                        output.accept(ModItems.DESH_INGOT.get());
+                        output.accept(ModItems.OXYGEN_TANK.get());
+                        output.accept(ModItems.MOON_STONE.get());
+                        output.accept(ModItems.MARS_ROCK.get());
+                        output.accept(ModItems.OXYGEN_GENERATOR.get());
+                    })
+                    .build());
+
+    private ModCreativeTabs() {}
+}
