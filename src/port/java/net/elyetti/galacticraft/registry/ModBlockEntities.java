@@ -2,6 +2,7 @@ package net.elyetti.galacticraft.registry;
 
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.elyetti.galacticraft.blockentity.SolarPanelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,6 +18,11 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("oxygen_generator",
                     () -> new BlockEntityType<>(OxygenGeneratorBlockEntity::new,
                             Set.of(ModBlocks.OXYGEN_GENERATOR.get())));
+
+    public static final RegistryObject<BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL =
+            BLOCK_ENTITIES.register("solar_panel",
+                    () -> new BlockEntityType<>(SolarPanelBlockEntity::new,
+                            Set.of(ModBlocks.SOLAR_PANEL.get())));
 
     private ModBlockEntities() {}
 }
