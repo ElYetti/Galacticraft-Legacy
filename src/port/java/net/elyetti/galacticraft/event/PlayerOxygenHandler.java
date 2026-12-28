@@ -1,0 +1,77 @@
+package net.elyetti.galacticraft.event;
+
+import net.elyetti.galacticraft.Galacticraft;
+import net.elyetti.galacticraft.item.OxygenTankItem;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid = Galacticraft.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public final class PlayerOxygenHandler {
+    private static final String OXYGEN_DATA_KEY = "GalacticraftOxygen";
+    private static final int PLAYER_OXYGEN_CAPACITY = 300;
+    private static final int TANK_REFILL_AMOUNT = 60;
+    private static final int OXYGEN_DRAIN_INTERVAL = 4;
+
+    private PlayerOxygenHandler() {}
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.side != LogicalSide.SERVER || event.phase != TickEvent.Phase.END) return;
+
+        Player player = event.player;
+        if (player.isCreative() || player.isSpectator() || !isVacuumDimension(player)) return;
+
+        var data = player.getPersistentData();
+        int oxygen = Math.max(0, Math.min(PLAYER_OXYGEN_CAPACITY,
+                data.getInt(OXYGEN_DATA_KEY)));
+
+        if (oxygen <= TANK_REFILL_AMOUNT) {
+            int supplied = consumeFromInventory(player, TANK_REFILL_AMOUNT);
+            oxygen = Math.min(PLAYER_OXYGEN_CAPACITY, oxygen + supplied);
+        }
+
+        if (player.tickCount % OXYGEN_DRAIN_INTERVAL == 0 && oxygen > 0) {
+            oxygen--;
+        }
+
+        data.putInt(OXYGEN_DATA_KEY, oxygen);
+
+        if (player.tickCount % 20 == 0) {
+            player.displayClientMessage(Component.translatable(
+                    "hud.galacticraft.oxygen", oxygen, PLAYER_OXYGEN_CAPACITY), true);
+            if (oxygen == 0) {
+                player.hurt(player.damageSources().drown(), 1.0F);
+            }
+        }
+    }
+
+    private static boolean isVacuumDimension(Player player) {
+        var id = player.level().dimension().location();
+        if (!Galacticraft.MOD_ID.equals(id.getNamespace())) return false;
+        return id.getPath().equals("moon")
+                || id.getPath().equals("mars")
+                || id.getPath().equals("venus");
+    }
+
+    private static int consumeFromInventory(Player player, int requested) {
+        int remaining = requested;
+        for (ItemStack stack : player.getInventory().items) {
+            if (remaining <= 0) break;
+            if (stack.getItem() instanceof OxygenTankItem) {
+                remaining -= OxygenTankItem.extractOxygen(stack, remaining);
+            }
+        }
+        if (remaining > 0) {
+            ItemStack offhand = player.getOffhandItem();
+            if (offhand.getItem() instanceof OxygenTankItem) {
+                remaining -= OxygenTankItem.extractOxygen(offhand, remaining);
+            }
+        }
+        return requested - remaining;
+    }
+}
