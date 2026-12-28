@@ -28,5 +28,8 @@ public final class ModItems {
     public static final RegistryObject<Item> SOLAR_PANEL = ITEMS.register("solar_panel",
             () -> new BlockItem(ModBlocks.SOLAR_PANEL.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> ENERGY_STORAGE = ITEMS.register("energy_storage",
+            () -> new BlockItem(ModBlocks.ENERGY_STORAGE.get(), new Item.Properties()));
+
     private ModItems() {}
 }
