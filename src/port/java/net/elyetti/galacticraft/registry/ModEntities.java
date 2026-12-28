@@ -1,6 +1,9 @@
 package net.elyetti.galacticraft.registry;
 
 import net.elyetti.galacticraft.Galacticraft;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -22,7 +25,7 @@ public final class ModEntities {
                     .sized(0.98F, 0.98F)
                     .clientTrackingRange(8)
                     .updateInterval(1)
-                    .build("galacticraft:tier1_rocket"));
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(Galacticraft.MOD_ID, "tier1_rocket"))));
 
     private ModEntities() {}
 }
