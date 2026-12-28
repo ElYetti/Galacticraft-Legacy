@@ -54,7 +54,6 @@ public final class Tier1RocketEntity extends ItemEntity {
         setNoGravity(true);
     }
 
-    @Override
     public double getPassengersRidingOffset() {
         return 1.65D;
     }
