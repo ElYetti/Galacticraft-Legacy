@@ -17,5 +17,5 @@
   "hud.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
   "block.galacticraft.moon_dust": "Polvo lunar",
   "block.galacticraft.moon_basalt": "Basalto lunar",
-  "block.galacticraft.moon_silicon_ore": "Mineral lunar de silicio"
+  "block.galacticraft.moon_silicon_ore": "Mineral lunar de silicio",\n  "item.galacticraft.raw_silicon": "Silicio en bruto",\n  "item.galacticraft.silicon_ingot": "Lingote de silicio"
 }
