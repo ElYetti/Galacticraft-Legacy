@@ -1,5 +1,6 @@
 {
   "variants": {
-    "": { "model": "galacticraft:block/oxygen_generator" }
+    "lit=false": { "model": "galacticraft:block/oxygen_generator" },
+    "lit=true": { "model": "galacticraft:block/oxygen_generator_active" }
   }
 }
