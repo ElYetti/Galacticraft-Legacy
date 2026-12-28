@@ -31,7 +31,8 @@
     [
       "galacticraft:moon_dust_patch",
       "galacticraft:moon_micro_crater",
-      "galacticraft:moon_large_crater"
+      "galacticraft:moon_large_crater",
+      "galacticraft:moon_basalt_outcrop"
     ]
   ],
   "spawners": {
