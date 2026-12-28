@@ -34,5 +34,7 @@
   "message.galacticraft.launch_pad_occupied": "A rocket is already installed on this launch pad",
   "message.galacticraft.rocket_installed": "Tier 1 rocket installed on launch pad",
   "message.galacticraft.launch_not_ready": "Launch not ready: install a Tier 1 rocket and add at least 1,000 fuel",
-  "message.galacticraft.launch_ready": "Launch checks passed. Rocket and fuel are ready"
+  "message.galacticraft.launch_ready": "Launch checks passed. Rocket and fuel are ready",
+  "message.galacticraft.rocket_launched": "Tier 1 rocket launched! Flight visuals are an early prototype",
+  "message.galacticraft.launch_failed": "The rocket could not be spawned; fuel was refunded"
 }
