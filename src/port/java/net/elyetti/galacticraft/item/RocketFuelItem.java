@@ -24,12 +24,18 @@ public final class RocketFuelItem extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        int accepted = launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
-        if (accepted <= 0) {
+        // Fuel canisters are indivisible: never consume a full item for a partial fill.
+        if (launchPad.getFuelCapacity() - launchPad.getStoredFuel()
+                < RocketLaunchPadBlockEntity.FUEL_PER_CANISTER) {
             if (context.getPlayer() != null) {
                 context.getPlayer().displayClientMessage(
                         Component.translatable("message.galacticraft.launch_pad_full"), true);
             }
+            return InteractionResult.CONSUME;
+        }
+
+        int accepted = launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
+        if (accepted != RocketLaunchPadBlockEntity.FUEL_PER_CANISTER) {
             return InteractionResult.CONSUME;
         }
 
