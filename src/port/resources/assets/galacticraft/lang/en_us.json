@@ -19,5 +19,7 @@
   "block.galacticraft.moon_basalt": "Moon Basalt",
   "block.galacticraft.moon_silicon_ore": "Lunar Silicon Ore",
   "item.galacticraft.raw_silicon": "Raw Silicon",
-  "item.galacticraft.silicon_ingot": "Silicon Ingot",\n  "item.galacticraft.rocket_engine": "Rocket Engine",\n  "item.galacticraft.rocket_fins": "Rocket Fins"
+  "item.galacticraft.silicon_ingot": "Silicon Ingot",
+  "item.galacticraft.rocket_engine": "Rocket Engine",
+  "item.galacticraft.rocket_fins": "Rocket Fins"
 }
