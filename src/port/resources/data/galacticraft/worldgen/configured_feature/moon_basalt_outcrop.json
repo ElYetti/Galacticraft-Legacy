@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:disk",
+  "config": {
+    "state": {
+      "Name": "galacticraft:moon_basalt"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 2,
+        "max_inclusive": 5
+      }
+    },
+    "half_height": 1,
+    "targets": [
+      {
+        "predicate_type": "minecraft:matching_blocks",
+        "blocks": [
+          "galacticraft:moon_stone",
+          "galacticraft:moon_dust"
+        ]
+      }
+    ]
+  }
+}
