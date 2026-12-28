@@ -1,6 +1,7 @@
 package net.elyetti.galacticraft.registry;
 
 import net.elyetti.galacticraft.Galacticraft;
+import net.elyetti.galacticraft.block.OxygenGeneratorBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -17,7 +18,7 @@ public final class ModBlocks {
     public static final RegistryObject<Block> MARS_ROCK = BLOCKS.register("mars_rock",
             () -> new Block(BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.STONE)));
     public static final RegistryObject<Block> OXYGEN_GENERATOR = BLOCKS.register("oxygen_generator",
-            () -> new Block(BlockBehaviour.Properties.of().strength(3.0F).sound(SoundType.METAL)));
+            () -> new OxygenGeneratorBlock(BlockBehaviour.Properties.of().strength(3.0F).sound(SoundType.METAL)));
 
     private ModBlocks() {}
 }
