@@ -8,19 +8,37 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Dedicated tier-one rocket entity. The item renderer remains a temporary visual.
- * While occupied, the rider's view direction provides prototype steering.
+ * Tier-one rocket flight prototype. The carried item renderer is temporary;
+ * fuel is consumed server-side while the player is riding.
  */
 public final class Tier1RocketEntity extends ItemEntity {
     private static final double ASCENT_SPEED = 0.12D;
     private static final double STEERING_SPEED = 0.075D;
+    private static final double DESCENT_SPEED = -0.08D;
     private static final double PROTOTYPE_CEILING = 320.0D;
+    private static final int FUEL_TICKS_PER_UNIT = 20;
+
+    private int remainingFuel;
+    private int fuelTickCounter;
+    private boolean descending;
 
     public Tier1RocketEntity(EntityType<? extends ItemEntity> entityType, Level level) {
         super(entityType, level);
         setItem(ModItems.TIER1_ROCKET.get().getDefaultInstance());
         setNoGravity(true);
         setPickUpDelay(32767);
+        setUnlimitedLifetime();
+    }
+
+    /** Called once by the launch controller after it reserves launch fuel. */
+    public void setFlightFuel(int amount) {
+        remainingFuel = Math.max(0, amount);
+        fuelTickCounter = 0;
+        descending = false;
+    }
+
+    public int getRemainingFuel() {
+        return remainingFuel;
     }
 
     @Override
@@ -32,7 +50,7 @@ public final class Tier1RocketEntity extends ItemEntity {
 
             double horizontalX = 0.0D;
             double horizontalZ = 0.0D;
-            if (pilot != null) {
+            if (pilot != null && !descending) {
                 Vec3 look = pilot.getLookAngle();
                 Vec3 horizontal = new Vec3(look.x, 0.0D, look.z);
                 if (horizontal.lengthSqr() > 1.0E-5D) {
@@ -44,7 +62,27 @@ public final class Tier1RocketEntity extends ItemEntity {
                 setYHeadRot(pilot.getYRot());
             }
 
-            if (getY() < PROTOTYPE_CEILING) {
+            if (!descending) {
+                if (remainingFuel <= 0) {
+                    descending = true;
+                } else {
+                    fuelTickCounter++;
+                    if (fuelTickCounter >= FUEL_TICKS_PER_UNIT) {
+                        fuelTickCounter = 0;
+                        remainingFuel--;
+                    }
+                }
+            }
+
+            if (descending) {
+                setDeltaMovement(horizontalX, isOnGround() ? 0.0D : DESCENT_SPEED, horizontalZ);
+                if (isOnGround()) {
+                    setDeltaMovement(Vec3.ZERO);
+                    if (getPassengers().isEmpty()) {
+                        discard();
+                    }
+                }
+            } else if (getY() < PROTOTYPE_CEILING) {
                 setDeltaMovement(horizontalX, ASCENT_SPEED, horizontalZ);
             } else {
                 setDeltaMovement(horizontalX, 0.0D, horizontalZ);
