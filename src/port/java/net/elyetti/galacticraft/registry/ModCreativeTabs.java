@@ -28,6 +28,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SILICON_INGOT.get());
                         output.accept(ModItems.MOON_STONE.get());
                         output.accept(ModItems.MOON_DUST.get());
+                        output.accept(ModItems.ROCKET_LAUNCH_PAD.get());
                         output.accept(ModItems.MOON_BASALT.get());
                         output.accept(ModItems.MOON_SILICON_ORE.get());
                         output.accept(ModItems.TITANIUM_ORE.get());
