@@ -3,5 +3,6 @@
   "block.galacticraft.launch_pad": "Launch Pad",
   "item.galacticraft.titanium_ingot": "Titanium Ingot",
   "item.galacticraft.desh_ingot": "Desh Ingot",
-  "item.galacticraft.oxygen_tank": "Oxygen Tank"
+  "item.galacticraft.oxygen_tank": "Oxygen Tank",
+  "message.galacticraft.oxygen_status": "Energy: %1$s FE | Oxygen: %2$s units"
 }
