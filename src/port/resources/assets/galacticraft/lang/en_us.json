@@ -38,5 +38,6 @@
   "message.galacticraft.rocket_launched": "Tier 1 rocket launched! Flight visuals are an early prototype",
   "message.galacticraft.launch_failed": "The rocket could not be spawned; fuel was refunded",
   "hud.galacticraft.pressurized": "Room pressurized",
-  "hud.galacticraft.suit": "Suit oxygen"
+  "hud.galacticraft.suit": "Suit oxygen",
+  "message.galacticraft.unsupported_dimension": "Tier 1 rockets can only launch from the Overworld or the Moon"
 }
