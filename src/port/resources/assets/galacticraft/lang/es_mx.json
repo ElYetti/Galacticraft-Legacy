@@ -1,8 +1,10 @@
 {
   "block.galacticraft.moon_stone": "Piedra lunar",
   "block.galacticraft.mars_rock": "Roca marciana",
+  "block.galacticraft.titanium_ore": "Mineral lunar de titanio",
   "block.galacticraft.oxygen_generator": "Generador de oxígeno",
   "item.galacticraft.titanium_ingot": "Lingote de titanio",
+  "item.galacticraft.raw_titanium": "Titanio en bruto",
   "item.galacticraft.desh_ingot": "Lingote de desh",
   "item.galacticraft.oxygen_tank": "Tanque de oxígeno",
   "itemGroup.galacticraft": "Galacticraft",
@@ -14,4 +16,4 @@
   "tooltip.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
   "hud.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
   "block.galacticraft.moon_dust": "Polvo lunar"
-}\n
+}
