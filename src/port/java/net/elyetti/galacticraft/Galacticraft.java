@@ -10,8 +10,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public final class Galacticraft {
     public static final String MOD_ID = "galacticraft";
 
-    public Galacticraft() {
-        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public Galacticraft(FMLJavaModLoadingContext context) {
+        IEventBus modBus = context.getModEventBus();
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
     }
