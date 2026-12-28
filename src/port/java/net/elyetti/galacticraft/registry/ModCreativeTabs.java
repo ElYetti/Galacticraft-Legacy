@@ -20,7 +20,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.TITANIUM_INGOT.get());
                         output.accept(ModItems.RAW_TITANIUM.get());
                         output.accept(ModItems.DESH_INGOT.get());
-                        output.accept(ModItems.OXYGEN_TANK.get());
+                        output.accept(ModItems.OXYGEN_TANK.get());\n                        output.accept(ModItems.ROCKET_ENGINE.get());\n                        output.accept(ModItems.ROCKET_FINS.get());
                         output.accept(ModItems.RAW_SILICON.get());
                         output.accept(ModItems.SILICON_INGOT.get());
                         output.accept(ModItems.MOON_STONE.get());
