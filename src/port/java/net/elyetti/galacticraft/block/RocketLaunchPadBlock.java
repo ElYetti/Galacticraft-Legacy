@@ -4,6 +4,9 @@ import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
 import net.elyetti.galacticraft.registry.ModEntities;
 import net.elyetti.galacticraft.entity.Tier1RocketEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -16,6 +19,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class RocketLaunchPadBlock extends Block implements EntityBlock {
+    private static final ResourceKey<Level> MOON_DIMENSION = ResourceKey.create(
+            Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("galacticraft", "moon"));
     public RocketLaunchPadBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
@@ -36,6 +41,11 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
         }
 
         launchPad.showFuelStatus(player);
+        if (!level.dimension().equals(Level.OVERWORLD) && !level.dimension().equals(MOON_DIMENSION)) {
+            player.displayClientMessage(Component.translatable("message.galacticraft.unsupported_dimension"), true);
+            return InteractionResult.CONSUME;
+        }
+
         if (!launchPad.isReadyForLaunch()) {
             player.displayClientMessage(Component.translatable("message.galacticraft.launch_not_ready"), true);
             return InteractionResult.CONSUME;
