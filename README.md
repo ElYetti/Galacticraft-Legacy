@@ -44,3 +44,8 @@ The oxygen generator is now backed by a registered block entity with a persisten
 ### Forge Energy integration
 
 The oxygen generator now exposes the Forge Energy capability. It accepts up to 1,000 FE per tick, stores up to 100,000 FE, and consumes 40 FE to produce 10 oxygen every 20 server ticks. Energy is saved with the block entity and is not extractable through external energy connections. The machine pauses production when it has insufficient energy or its oxygen buffer is full. This is a prototype energy balance; no GUI, battery item, solar panel, or oxygen-tank transfer is implemented yet.
+
+
+### Solar panel prototype
+
+Added a craftable Solar Panel block with a registered block entity and Forge Energy output capability. It generates 8 FE per server tick while it is daytime, has direct sky access, and is not raining at its position. Its internal buffer stores up to 20,000 FE and persists across world saves. The panel only outputs energy; it does not accept energy. The current model is a simple vanilla glass placeholder pending the custom Galacticraft machine model and texture pass.
