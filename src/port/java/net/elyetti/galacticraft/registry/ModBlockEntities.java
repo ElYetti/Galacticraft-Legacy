@@ -1,0 +1,22 @@
+package net.elyetti.galacticraft.registry;
+
+import net.elyetti.galacticraft.Galacticraft;
+import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.Set;
+
+public final class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Galacticraft.MOD_ID);
+
+    public static final RegistryObject<BlockEntityType<OxygenGeneratorBlockEntity>> OXYGEN_GENERATOR =
+            BLOCK_ENTITIES.register("oxygen_generator",
+                    () -> new BlockEntityType<>(OxygenGeneratorBlockEntity::new,
+                            Set.of(ModBlocks.OXYGEN_GENERATOR.get())));
+
+    private ModBlockEntities() {}
+}
