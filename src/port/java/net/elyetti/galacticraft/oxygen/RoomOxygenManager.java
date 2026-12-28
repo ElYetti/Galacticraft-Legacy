@@ -38,9 +38,25 @@ public final class RoomOxygenManager {
         ROOM_CACHE.remove(event.getEntity().getUUID());
     }
 
+    /**
+     * Returns true only when the player is inside a sealed room with at least
+     * one adjacent oxygen generator that currently has oxygen available.
+     * This check is read-only and does not consume oxygen.
+     */
     public static boolean isPlayerInSealedRoom(Player player) {
         if (!(player.level() instanceof ServerLevel level)) return false;
-        return getRoom(level, player).sealed();
+        CachedRoom room = getRoom(level, player);
+        if (!room.sealed()) return false;
+
+        for (BlockPos generatorPos : room.generators()) {
+            if (!level.hasChunkAt(generatorPos)) continue;
+            BlockEntity blockEntity = level.getBlockEntity(generatorPos);
+            if (blockEntity instanceof OxygenGeneratorBlockEntity generator
+                    && generator.getStoredOxygen() > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean tryConsumeRoomOxygen(Player player) {
