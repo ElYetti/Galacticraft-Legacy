@@ -2,6 +2,7 @@ package net.elyetti.galacticraft.client;
 
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.registry.ModEntities;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -14,7 +15,10 @@ public final class ClientModEvents {
     private ClientModEvents() {}
 
     @SubscribeEvent
+    @SuppressWarnings({"rawtypes", "unchecked"})
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.TIER1_ROCKET.get(), ItemEntityRenderer::new);
+        // The rocket extends ItemEntity, so vanilla's item renderer can render its carried rocket stack.
+        event.registerEntityRenderer(ModEntities.TIER1_ROCKET.get(),
+                (EntityRendererProvider) ItemEntityRenderer::new);
     }
 }
