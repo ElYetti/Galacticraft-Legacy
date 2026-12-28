@@ -24,6 +24,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ROCKET_ENGINE.get());
                         output.accept(ModItems.ROCKET_FINS.get());
                         output.accept(ModItems.ROCKET_NOSE_CONE.get());
+                        output.accept(ModItems.TIER1_ROCKET.get());
                         output.accept(ModItems.RAW_SILICON.get());
                         output.accept(ModItems.SILICON_INGOT.get());
                         output.accept(ModItems.MOON_STONE.get());
