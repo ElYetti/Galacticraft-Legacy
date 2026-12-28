@@ -24,6 +24,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.MARS_ROCK.get());
                         output.accept(ModItems.OXYGEN_GENERATOR.get());
                         output.accept(ModItems.SOLAR_PANEL.get());
+                        output.accept(ModItems.ENERGY_STORAGE.get());
                     })
                     .build());
 
