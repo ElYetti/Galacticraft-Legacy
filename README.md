@@ -39,3 +39,8 @@ The legacy source retains its upstream license and notices. New port code is mai
 ### Oxygen generator prototype
 
 The oxygen generator is now backed by a registered block entity with a persistent oxygen buffer (10,000 units) and a server-side prototype production loop (10 units per second). Its storage exposes `addOxygen` and `removeOxygen` methods for later tank, energy, menu, and life-support integration. This is an early gameplay foundation: it does not yet consume power, interact with oxygen tanks, or provide breathable-area support.
+
+
+### Forge Energy integration
+
+The oxygen generator now exposes the Forge Energy capability. It accepts up to 1,000 FE per tick, stores up to 100,000 FE, and consumes 40 FE to produce 10 oxygen every 20 server ticks. Energy is saved with the block entity and is not extractable through external energy connections. The machine pauses production when it has insufficient energy or its oxygen buffer is full. This is a prototype energy balance; no GUI, battery item, solar panel, or oxygen-tank transfer is implemented yet.
