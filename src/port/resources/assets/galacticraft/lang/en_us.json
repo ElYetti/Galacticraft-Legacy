@@ -25,5 +25,7 @@
   "item.galacticraft.rocket_fins": "Rocket Fins",
   "item.galacticraft.rocket_nose_cone": "Rocket Nose Cone",
   "item.galacticraft.tier1_rocket": "Tier 1 Rocket",
-  "item.galacticraft.rocket_fuel": "Rocket Fuel"
+  "item.galacticraft.rocket_fuel": "Rocket Fuel",
+  "message.galacticraft.launch_pad_fuel": "Launch pad fuel: %1$s / %2$s",
+  "message.galacticraft.launch_pad_full": "The launch pad fuel tank is full"
 }
