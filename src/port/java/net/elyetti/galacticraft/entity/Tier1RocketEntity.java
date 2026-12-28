@@ -12,6 +12,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -140,7 +142,15 @@ public final class Tier1RocketEntity extends Entity {
             setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
             if (hasLandingSurface()) {
                 setDeltaMovement(Vec3.ZERO);
-                if (getPassengers().isEmpty()) { discard(); return; }
+                if (pilot != null) {
+                    pilot.stopRiding();
+                    ItemStack rocketItem = new ItemStack(ModItems.TIER1_ROCKET.get());
+                    if (!pilot.getInventory().add(rocketItem)) {
+                        pilot.drop(rocketItem, false);
+                    }
+                }
+                discard();
+                return;
             }
         } else if (getY() < PROTOTYPE_CEILING) setDeltaMovement(horizontalX, ASCENT_SPEED, horizontalZ);
         else setDeltaMovement(horizontalX, 0.0D, horizontalZ);
