@@ -54,3 +54,12 @@ Added a craftable Solar Panel block with a registered block entity and Forge Ene
 ### Energy storage block prototype
 
 Added a craftable Energy Storage block with a 1,000,000 FE internal buffer. It exposes Forge Energy input and output on all sides, with a transfer limit of 2,000 FE per operation, and persists its stored energy across world saves. It can receive energy from the Solar Panel and supply compatible consumers such as the Oxygen Generator through an external Forge Energy cable or another compatible block. A dedicated GUI and custom model/texture are still pending; the current block model is a vanilla placeholder.
+
+
+## Moon dimension (initial data)
+
+The port now includes the first data-driven Moon dimension definition:
+- Dimension ID: `galacticraft:moon`
+- Dedicated dimension type with reduced ambient light and no natural weather.
+- A Moon biome with a dark sky palette and no precipitation.
+- The current terrain generator temporarily reuses vanilla Overworld noise settings; custom lunar terrain, low-gravity movement, structures, and breathable-room checks remain future work.
