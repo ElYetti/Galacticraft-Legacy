@@ -34,3 +34,8 @@ Vanilla-compatible pixel textures (16x16 or 32x32) and custom models/animations,
 ## License
 
 The legacy source retains its upstream license and notices. New port code is maintained separately; review upstream licensing and attribution before redistribution.
+
+
+### Oxygen generator prototype
+
+The oxygen generator is now backed by a registered block entity with a persistent oxygen buffer (10,000 units) and a server-side prototype production loop (10 units per second). Its storage exposes `addOxygen` and `removeOxygen` methods for later tank, energy, menu, and life-support integration. This is an early gameplay foundation: it does not yet consume power, interact with oxygen tanks, or provide breathable-area support.
