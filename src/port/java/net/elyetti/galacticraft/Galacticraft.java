@@ -1,5 +1,6 @@
 package net.elyetti.galacticraft;
 
+import net.elyetti.galacticraft.network.NetworkHandler;
 import net.elyetti.galacticraft.registry.ModBlocks;
 import net.elyetti.galacticraft.registry.ModBlockEntities;
 import net.elyetti.galacticraft.registry.ModCreativeTabs;
@@ -14,6 +15,7 @@ public final class Galacticraft {
     public static final String MOD_ID = "galacticraft";
 
     public Galacticraft(FMLJavaModLoadingContext context) {
+        NetworkHandler.register();
         IEventBus modBus = context.getModEventBus();
         ModBlocks.BLOCKS.register(modBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modBus);
