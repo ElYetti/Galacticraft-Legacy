@@ -3,6 +3,7 @@ package net.elyetti.galacticraft.registry;
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.block.OxygenGeneratorBlock;
 import net.elyetti.galacticraft.block.SolarPanelBlock;
+import net.elyetti.galacticraft.block.EnergyStorageBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -23,6 +24,9 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> SOLAR_PANEL = BLOCKS.register("solar_panel",
             () -> new SolarPanelBlock(BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL)));
+
+    public static final RegistryObject<Block> ENERGY_STORAGE = BLOCKS.register("energy_storage",
+            () -> new EnergyStorageBlock(BlockBehaviour.Properties.of().strength(3.5F).sound(SoundType.METAL)));
 
     private ModBlocks() {}
 }
