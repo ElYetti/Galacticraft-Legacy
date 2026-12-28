@@ -1,6 +1,7 @@
 package net.elyetti.galacticraft.registry;
 
 import net.elyetti.galacticraft.Galacticraft;
+import net.elyetti.galacticraft.item.OxygenTankItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
@@ -16,7 +17,7 @@ public final class ModItems {
     public static final RegistryObject<Item> DESH_INGOT =
             ITEMS.register("desh_ingot", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> OXYGEN_TANK =
-            ITEMS.register("oxygen_tank", () -> new Item(new Item.Properties().stacksTo(1)));
+            ITEMS.register("oxygen_tank", () -> new OxygenTankItem(new Item.Properties()));
 
     public static final RegistryObject<Item> MOON_STONE = ITEMS.register("moon_stone",
             () -> new BlockItem(ModBlocks.MOON_STONE.get(), new Item.Properties()));
