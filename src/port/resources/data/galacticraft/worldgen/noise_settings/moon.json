@@ -38,13 +38,26 @@
         "to_value": -1
       },
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": 0.22,
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": 0.22,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "minecraft:gravel",
+            "xz_scale": 0.55,
+            "y_scale": 0
+          }
+        },
         "argument2": {
-          "type": "minecraft:noise",
-          "noise": "minecraft:gravel",
-          "xz_scale": 0.55,
-          "y_scale": 0
+          "type": "minecraft:mul",
+          "argument1": 0.1,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "minecraft:surface",
+            "xz_scale": 0.18,
+            "y_scale": 0
+          }
         }
       }
     },
