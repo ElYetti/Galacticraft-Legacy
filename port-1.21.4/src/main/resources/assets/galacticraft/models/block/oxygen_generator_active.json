@@ -1,0 +1,6 @@
+{
+  "parent": "galacticraft:block/oxygen_generator",
+  "textures": {
+    "all": "galacticraft:block/oxygen_generator_active"
+  }
+}
