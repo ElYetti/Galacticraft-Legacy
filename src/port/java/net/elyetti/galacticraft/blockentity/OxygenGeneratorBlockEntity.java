@@ -17,7 +17,7 @@ public final class OxygenGeneratorBlockEntity extends BlockEntity {
     public static final int OXYGEN_CAPACITY = 10_000;
     public static final int ENERGY_CAPACITY = 100_000;
     private static final int PRODUCTION_INTERVAL = 20;
-    private static final int OXYGEN_PER_INTERVAL = 10;
+    private static final int OXYGEN_PER_INTERVAL = 100;
     private static final int ENERGY_PER_INTERVAL = 40;
     private static final int MAX_ENERGY_RECEIVE = 1_000;
 
