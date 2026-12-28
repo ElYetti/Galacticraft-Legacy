@@ -25,5 +25,8 @@ public final class ModItems {
     public static final RegistryObject<Item> OXYGEN_GENERATOR = ITEMS.register("oxygen_generator",
             () -> new BlockItem(ModBlocks.OXYGEN_GENERATOR.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> SOLAR_PANEL = ITEMS.register("solar_panel",
+            () -> new BlockItem(ModBlocks.SOLAR_PANEL.get(), new Item.Properties()));
+
     private ModItems() {}
 }
