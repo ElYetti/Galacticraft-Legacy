@@ -12,6 +12,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 
 /** First standalone vehicle implementation for the Tier 1 rocket. */
 public final class Tier1RocketEntity extends Entity {
@@ -21,8 +24,11 @@ public final class Tier1RocketEntity extends Entity {
     private static final double PROTOTYPE_CEILING = 320.0D;
     private static final int FUEL_TICKS_PER_UNIT = 20;
 
-    private int remainingFuel;
-    private boolean descending;
+    private static final EntityDataAccessor<Integer> DATA_REMAINING_FUEL =
+            SynchedEntityData.defineId(Tier1RocketEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_DESCENDING =
+            SynchedEntityData.defineId(Tier1RocketEntity.class, EntityDataSerializers.BOOLEAN);
+
     private int fuelTickCounter;
 
     public Tier1RocketEntity(EntityType<? extends Tier1RocketEntity> entityType, Level level) {
@@ -31,30 +37,41 @@ public final class Tier1RocketEntity extends Entity {
     }
 
     @Override
-    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(DATA_REMAINING_FUEL, 0);
+        builder.define(DATA_DESCENDING, false);
+    }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        remainingFuel = Math.max(0, tag.getInt("RemainingFuel"));
-        descending = tag.getBoolean("Descending");
+        entityData.set(DATA_REMAINING_FUEL, Math.max(0, tag.getInt("RemainingFuel")));
+        entityData.set(DATA_DESCENDING, tag.getBoolean("Descending"));
         fuelTickCounter = Math.max(0, tag.getInt("FuelTickCounter")) % FUEL_TICKS_PER_UNIT;
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putInt("RemainingFuel", remainingFuel);
-        tag.putBoolean("Descending", descending);
+        tag.putInt("RemainingFuel", getRemainingFuel());
+        tag.putBoolean("Descending", isRocketDescending());
         tag.putInt("FuelTickCounter", fuelTickCounter);
     }
 
     public void setFlightFuel(int amount) {
-        remainingFuel = Math.max(0, amount);
+        entityData.set(DATA_REMAINING_FUEL, Math.max(0, amount));
         fuelTickCounter = 0;
-        descending = false;
+        entityData.set(DATA_DESCENDING, false);
     }
 
-    public int getRemainingFuel() { return remainingFuel; }
-    public boolean isRocketDescending() { return descending; }
+    public int getRemainingFuel() { return entityData.get(DATA_REMAINING_FUEL); }
+    public boolean isRocketDescending() { return entityData.get(DATA_DESCENDING); }
+
+    private void setRemainingFuel(int amount) {
+        entityData.set(DATA_REMAINING_FUEL, Math.max(0, amount));
+    }
+
+    private void setDescending(boolean value) {
+        entityData.set(DATA_DESCENDING, value);
+    }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
@@ -79,7 +96,7 @@ public final class Tier1RocketEntity extends Entity {
         Player pilot = getPassengers().isEmpty() ? null
                 : getPassengers().get(0) instanceof Player player ? player : null;
         double horizontalX = 0.0D, horizontalZ = 0.0D;
-        if (pilot != null && !descending) {
+        if (pilot != null && !isRocketDescending()) {
             Vec3 look = pilot.getLookAngle();
             Vec3 horizontal = new Vec3(look.x, 0.0D, look.z);
             if (horizontal.lengthSqr() > 1.0E-5D) {
@@ -91,19 +108,19 @@ public final class Tier1RocketEntity extends Entity {
             setYHeadRot(pilot.getYRot());
         }
 
-        if (!descending && remainingFuel > 0 && tickCount % 20 == 0)
+        if (!isRocketDescending() && getRemainingFuel() > 0 && tickCount % 20 == 0)
             level().playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH,
                     SoundSource.PLAYERS, 0.45F, 0.8F);
 
-        if (!descending) {
-            if (remainingFuel <= 0) descending = true;
+        if (!isRocketDescending()) {
+            if (getRemainingFuel() <= 0) setDescending(true);
             else if (++fuelTickCounter >= FUEL_TICKS_PER_UNIT) {
                 fuelTickCounter = 0;
-                remainingFuel--;
+                setRemainingFuel(getRemainingFuel() - 1);
             }
         }
 
-        if (descending) {
+        if (isRocketDescending()) {
             setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
             if (hasLandingSurface()) {
                 setDeltaMovement(Vec3.ZERO);
