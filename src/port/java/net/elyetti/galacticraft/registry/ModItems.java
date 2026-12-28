@@ -25,12 +25,12 @@ public final class ModItems {
             () -> new BlockItem(ModBlocks.MARS_ROCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> OXYGEN_GENERATOR = ITEMS.register("oxygen_generator",
             () -> new BlockItem(ModBlocks.OXYGEN_GENERATOR.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> SOLAR_PANEL = ITEMS.register("solar_panel",
             () -> new BlockItem(ModBlocks.SOLAR_PANEL.get(), new Item.Properties()));
-
     public static final RegistryObject<Item> ENERGY_STORAGE = ITEMS.register("energy_storage",
             () -> new BlockItem(ModBlocks.ENERGY_STORAGE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MOON_DUST = ITEMS.register("moon_dust",
+            () -> new BlockItem(ModBlocks.MOON_DUST.get(), new Item.Properties()));
 
-    public static final RegistryObject<Item> MOON_DUST = ITEMS.register("moon_dust",\n            () -> new BlockItem(ModBlocks.MOON_DUST.get(), new Item.Properties()));\n\n    private ModItems() {}
+    private ModItems() {}
 }
