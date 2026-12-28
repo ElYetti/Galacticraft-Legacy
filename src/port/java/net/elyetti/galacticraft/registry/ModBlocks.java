@@ -20,6 +20,8 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(1.5F).sound(SoundType.STONE)));
     public static final RegistryObject<Block> MARS_ROCK = BLOCKS.register("mars_rock",
             () -> new Block(BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> TITANIUM_ORE = BLOCKS.register("titanium_ore",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0F).requiresCorrectToolForDrops().sound(SoundType.STONE)));
     public static final RegistryObject<Block> OXYGEN_GENERATOR = BLOCKS.register("oxygen_generator",
             () -> new OxygenGeneratorBlock(BlockBehaviour.Properties.of().strength(3.0F).sound(SoundType.METAL)));
     public static final RegistryObject<Block> SOLAR_PANEL = BLOCKS.register("solar_panel",
