@@ -31,7 +31,7 @@ public final class NetworkHandler {
     }
 
     public static void sendOxygen(ServerPlayer player, int oxygen, int capacity, boolean active) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(player),
-                new OxygenSyncPacket(oxygen, capacity, active));
+        CHANNEL.send(new OxygenSyncPacket(oxygen, capacity, active),
+                PacketDistributor.PLAYER.with(player));
     }
 }
