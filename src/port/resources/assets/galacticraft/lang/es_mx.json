@@ -24,5 +24,6 @@
   "item.galacticraft.rocket_engine": "Motor de cohete",
   "item.galacticraft.rocket_fins": "Aletas de cohete",
   "item.galacticraft.rocket_nose_cone": "Punta de cohete",
-  "item.galacticraft.tier1_rocket": "Cohete de nivel 1"
+  "item.galacticraft.tier1_rocket": "Cohete de nivel 1",
+  "item.galacticraft.rocket_fuel": "Combustible para cohetes"
 }
