@@ -51,11 +51,16 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
         rocket.setNoGravity(true);
         rocket.setFlightFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
 
-        if (level.addFreshEntity(rocket)) {
-            player.startRiding(rocket);
+        boolean spawned = level.addFreshEntity(rocket);
+        boolean mounted = spawned && player.startRiding(rocket);
+        if (mounted) {
             launchPad.unloadRocket();
             player.displayClientMessage(Component.translatable("message.galacticraft.rocket_launched"), true);
         } else {
+            if (spawned) {
+                rocket.discard();
+            }
+            // The pad and its installed rocket remain unchanged when launch setup fails.
             launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
             player.displayClientMessage(Component.translatable("message.galacticraft.launch_failed"), true);
         }
