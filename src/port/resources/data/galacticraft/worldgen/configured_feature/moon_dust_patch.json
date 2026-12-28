@@ -14,13 +14,8 @@
     "half_height": 1,
     "targets": [
       {
-        "predicate": {
-          "predicate_type": "minecraft:block_match",
-          "block": "minecraft:stone"
-        },
-        "state": {
-          "Name": "galacticraft:moon_dust"
-        }
+        "predicate_type": "minecraft:matching_blocks",
+        "blocks": "minecraft:stone"
       }
     ]
   }
