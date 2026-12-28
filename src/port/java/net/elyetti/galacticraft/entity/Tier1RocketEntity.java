@@ -57,7 +57,7 @@ public final class Tier1RocketEntity extends Entity {
     public boolean isRocketDescending() { return descending; }
 
     @Override
-    protected boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 
@@ -119,6 +119,5 @@ public final class Tier1RocketEntity extends Entity {
         return level().getBlockState(blockPosition().below()).blocksMotion();
     }
 
-    @Override
     public double getPassengersRidingOffset() { return 1.65D; }
 }
