@@ -37,6 +37,13 @@ public final class RocketLaunchPadBlockEntity extends BlockEntity {
         return true;
     }
 
+    public void unloadRocket() {
+        if (rocketLoaded) {
+            rocketLoaded = false;
+            setChanged();
+        }
+    }
+
     public boolean loadRocket() {
         if (rocketLoaded) return false;
         rocketLoaded = true;
