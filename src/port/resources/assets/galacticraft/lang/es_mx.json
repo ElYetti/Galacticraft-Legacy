@@ -6,5 +6,6 @@
   "item.galacticraft.desh_ingot": "Lingote de desh",
   "item.galacticraft.oxygen_tank": "Tanque de oxígeno"
   ,"itemGroup.galacticraft": "Galacticraft",
-  "block.galacticraft.solar_panel": "Panel solar"
+  "block.galacticraft.solar_panel": "Panel solar",
+  "block.galacticraft.energy_storage": "Batería de energía"
 }
