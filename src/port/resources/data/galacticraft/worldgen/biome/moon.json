@@ -29,7 +29,8 @@
     [],
     [],
     [
-      "galacticraft:moon_dust_patch"
+      "galacticraft:moon_dust_patch",
+      "galacticraft:moon_micro_crater"
     ]
   ],
   "spawners": {
