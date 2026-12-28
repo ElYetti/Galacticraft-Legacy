@@ -180,7 +180,11 @@ public final class Tier1RocketEntity extends Entity {
         }
 
         ServerLevel destination = source.getServer().getLevel(destinationKey);
-        if (destination == null) return false;
+        if (destination == null) {
+            // Never leave a fueled rocket hovering forever when the target dimension is unavailable.
+            setDescending(true);
+            return false;
+        }
 
         int x = BlockPos.containing(getX(), getY(), getZ()).getX();
         int z = BlockPos.containing(getX(), getY(), getZ()).getZ();
