@@ -15,9 +15,21 @@ public final class RocketLaunchPadBlockEntity extends BlockEntity {
     public static final int FUEL_PER_CANISTER = 1_000;
 
     private int storedFuel;
+    private boolean rocketLoaded;
 
     public RocketLaunchPadBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ROCKET_LAUNCH_PAD.get(), pos, state);
+    }
+
+    public boolean hasRocketLoaded() {
+        return rocketLoaded;
+    }
+
+    public boolean loadRocket() {
+        if (rocketLoaded) return false;
+        rocketLoaded = true;
+        setChanged();
+        return true;
     }
 
     public int getStoredFuel() {
@@ -56,11 +68,13 @@ public final class RocketLaunchPadBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("StoredRocketFuel", storedFuel);
+        tag.putBoolean("RocketLoaded", rocketLoaded);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         storedFuel = Math.max(0, Math.min(FUEL_CAPACITY, tag.getInt("StoredRocketFuel")));
+        rocketLoaded = tag.getBoolean("RocketLoaded");
     }
 }
