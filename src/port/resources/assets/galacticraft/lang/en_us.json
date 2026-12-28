@@ -5,5 +5,6 @@
   "item.galacticraft.titanium_ingot": "Titanium Ingot",
   "item.galacticraft.desh_ingot": "Desh Ingot",
   "item.galacticraft.oxygen_tank": "Oxygen Tank"
-  ,"itemGroup.galacticraft": "Galacticraft"
+  ,"itemGroup.galacticraft": "Galacticraft",
+  "block.galacticraft.solar_panel": "Solar Panel"
 }
