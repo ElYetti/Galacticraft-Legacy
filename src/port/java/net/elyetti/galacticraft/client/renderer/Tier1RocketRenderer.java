@@ -39,7 +39,7 @@ public final class Tier1RocketRenderer extends EntityRenderer<Tier1RocketEntity,
     }
 
     @Override
-    public ResourceLocation getTextureLocation(EntityRenderState state) {
+    public ResourceLocation getTextureLocation(Tier1RocketEntity entity) {
         return TEXTURE;
     }
 }
