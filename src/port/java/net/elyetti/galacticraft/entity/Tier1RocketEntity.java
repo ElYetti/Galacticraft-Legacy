@@ -99,8 +99,8 @@ public final class Tier1RocketEntity extends ItemEntity {
             }
 
             if (descending) {
-                setDeltaMovement(horizontalX, isOnGround() ? 0.0D : DESCENT_SPEED, horizontalZ);
-                if (isOnGround()) {
+                setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
+                if (hasLandingSurface()) {
                     setDeltaMovement(Vec3.ZERO);
                     if (getPassengers().isEmpty()) {
                         discard();
@@ -114,6 +114,11 @@ public final class Tier1RocketEntity extends ItemEntity {
         }
         super.tick();
         setNoGravity(true);
+    }
+
+    private boolean hasLandingSurface() {
+        var below = blockPosition().below();
+        return level().getBlockState(below).blocksMotion();
     }
 
     public double getPassengersRidingOffset() {
