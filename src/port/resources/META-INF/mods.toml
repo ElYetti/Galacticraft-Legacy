@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[54,)"
+license="MIT"
+
+[[mods]]
+modId="galacticraft"
+version="${file.jarVersion}"
+displayName="Galacticraft-1.21.4"
+authors="ElYetti"
+description='''A modern, vanilla-style space exploration expansion for Minecraft 1.21.4.'''
