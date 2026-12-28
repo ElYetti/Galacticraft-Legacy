@@ -31,7 +31,7 @@ public final class PlayerOxygenHandler {
 
         if (player.isCreative() || player.isSpectator() || !isVacuumDimension(player)) {
             if (player.tickCount % 20 == 0) {
-                NetworkHandler.sendOxygen(player, 0, PLAYER_OXYGEN_CAPACITY, false);
+                NetworkHandler.sendOxygen(player, 0, PLAYER_OXYGEN_CAPACITY, false, false);
             }
             return;
         }
@@ -58,10 +58,9 @@ public final class PlayerOxygenHandler {
         data.putInt(OXYGEN_DATA_KEY, oxygen);
 
         if (player.tickCount % 20 == 0) {
-            NetworkHandler.sendOxygen(player, oxygen, PLAYER_OXYGEN_CAPACITY, true);
-            if (oxygen == 0) {
-                player.hurt(player.damageSources().drown(), 1.0F);
-            }
+            NetworkHandler.sendOxygen(player, oxygen, PLAYER_OXYGEN_CAPACITY, true,
+                    RoomOxygenManager.isPlayerInSealedRoom(player));
+            if (oxygen == 0) player.hurt(player.damageSources().drown(), 1.0F);
         }
     }
 
