@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:disk",
+  "config": {
+    "state": {
+      "Name": "minecraft:air"
+    },
+    "radius": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 8,
+        "max_inclusive": 14
+      }
+    },
+    "half_height": 2,
+    "targets": [
+      {
+        "predicate_type": "minecraft:matching_blocks",
+        "blocks": [
+          "galacticraft:moon_dust",
+          "galacticraft:moon_stone"
+        ]
+      }
+    ]
+  }
+}
