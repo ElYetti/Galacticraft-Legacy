@@ -47,7 +47,7 @@ public final class Tier1RocketEntity extends ItemEntity {
     @Override
     public void tick() {
         setNoGravity(true);
-        if (level().isClientSide && !descending && remainingFuel > 0) {
+        if (level().isClientSide && getDeltaMovement().y > 0.01D) {
             double nozzleX = getX();
             double nozzleY = getY() - 0.65D;
             double nozzleZ = getZ();
