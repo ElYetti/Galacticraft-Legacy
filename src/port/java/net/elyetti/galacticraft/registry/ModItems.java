@@ -26,6 +26,8 @@ public final class ModItems {
             ITEMS.register("rocket_engine", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ROCKET_FINS =
             ITEMS.register("rocket_fins", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ROCKET_NOSE_CONE =
+            ITEMS.register("rocket_nose_cone", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> OXYGEN_TANK =
             ITEMS.register("oxygen_tank", () -> new OxygenTankItem(new Item.Properties()));
 
