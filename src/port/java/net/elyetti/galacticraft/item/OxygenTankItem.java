@@ -1,20 +1,20 @@
 package net.elyetti.galacticraft.item;
 
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.entity.player.Player;
+
+import java.util.List;
 
 public final class OxygenTankItem extends Item {
     public static final int OXYGEN_CAPACITY = 1_000;
@@ -28,6 +28,29 @@ public final class OxygenTankItem extends Item {
         if (stack.isEmpty()) return 0;
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         return Math.max(0, Math.min(OXYGEN_CAPACITY, tag.getInt(OXYGEN_KEY)));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+                                List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable("tooltip.galacticraft.oxygen",
+                getStoredOxygen(stack), OXYGEN_CAPACITY));
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return Math.round(13.0F * getStoredOxygen(stack) / OXYGEN_CAPACITY);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return 0x35C9FF;
     }
 
     @Override
