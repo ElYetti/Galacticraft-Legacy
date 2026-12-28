@@ -16,6 +16,7 @@ import net.minecraftforge.energy.IEnergyStorage;
 public final class SolarPanelBlockEntity extends BlockEntity {
     public static final int ENERGY_CAPACITY = 20_000;
     private static final int GENERATION_PER_TICK = 8;
+    private static final int MAX_TRANSFER_PER_TICK = 2_000;
 
     private final SolarEnergyStorage energyStorage = new SolarEnergyStorage();
     private final LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
@@ -25,8 +26,30 @@ public final class SolarPanelBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, SolarPanelBlockEntity panel) {
-        if (!level.isDay() || !level.canSeeSky(pos) || level.isRainingAt(pos)) return;
-        panel.energyStorage.generate(GENERATION_PER_TICK);
+        if (level.isDay() && level.canSeeSky(pos) && !level.isRainingAt(pos)) {
+            panel.energyStorage.generate(GENERATION_PER_TICK);
+        }
+
+        // Feed adjacent machines directly; no cable mod is required for a basic setup.
+        for (Direction direction : Direction.values()) {
+            if (panel.energyStorage.getEnergyStored() <= 0) break;
+            BlockEntity neighbor = level.getBlockEntity(pos.relative(direction));
+            if (neighbor == null || neighbor.isRemoved()) continue;
+
+            LazyOptional<IEnergyStorage> targetCapability =
+                    neighbor.getCapability(ForgeCapabilities.ENERGY, direction.getOpposite());
+            targetCapability.ifPresent(target -> {
+                int available = panel.energyStorage.extractEnergy(MAX_TRANSFER_PER_TICK, true);
+                if (available <= 0) return;
+                int accepted = target.receiveEnergy(available, true);
+                if (accepted <= 0) return;
+
+                int extracted = panel.energyStorage.extractEnergy(accepted, false);
+                if (extracted > 0) {
+                    target.receiveEnergy(extracted, false);
+                }
+            });
+        }
     }
 
     @Override
