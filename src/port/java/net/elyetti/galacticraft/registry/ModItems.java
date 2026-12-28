@@ -22,7 +22,11 @@ public final class ModItems {
             ITEMS.register("raw_silicon", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> SILICON_INGOT =
             ITEMS.register("silicon_ingot", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> ROCKET_ENGINE =\n            ITEMS.register("rocket_engine", () -> new Item(new Item.Properties()));\n    public static final RegistryObject<Item> ROCKET_FINS =\n            ITEMS.register("rocket_fins", () -> new Item(new Item.Properties()));\n    public static final RegistryObject<Item> OXYGEN_TANK =
+    public static final RegistryObject<Item> ROCKET_ENGINE =
+            ITEMS.register("rocket_engine", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ROCKET_FINS =
+            ITEMS.register("rocket_fins", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> OXYGEN_TANK =
             ITEMS.register("oxygen_tank", () -> new OxygenTankItem(new Item.Properties()));
 
     public static final RegistryObject<Item> MOON_STONE = ITEMS.register("moon_stone",
