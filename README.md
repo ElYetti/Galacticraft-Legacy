@@ -63,3 +63,10 @@ The port now includes the first data-driven Moon dimension definition:
 - Dedicated dimension type with reduced ambient light and no natural weather.
 - A Moon biome with a dark sky palette and no precipitation.
 - The current terrain generator temporarily reuses vanilla Overworld noise settings; custom lunar terrain, low-gravity movement, structures, and breathable-room checks remain future work.
+
+
+### Lunar regolith block
+
+- Added the falling `galacticraft:moon_dust` block and inventory item.
+- Includes vanilla sand texture placeholder, blockstate, item model, loot table, crafting recipe, and English/Spanish names.
+- This is a first material implementation; the Moon generator still needs custom surface rules and crater/ore features before it naturally appears in the dimension.
