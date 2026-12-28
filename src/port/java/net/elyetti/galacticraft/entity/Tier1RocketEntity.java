@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.sounds.SoundEvents;
@@ -142,12 +143,15 @@ public final class Tier1RocketEntity extends Entity {
             setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
             if (hasLandingSurface()) {
                 setDeltaMovement(Vec3.ZERO);
+                ItemStack rocketItem = new ItemStack(ModItems.TIER1_ROCKET.get());
                 if (pilot != null) {
                     pilot.stopRiding();
-                    ItemStack rocketItem = new ItemStack(ModItems.TIER1_ROCKET.get());
                     if (!pilot.getInventory().add(rocketItem)) {
                         pilot.drop(rocketItem, false);
                     }
+                } else {
+                    // A dismounted or absent pilot must not make the vehicle unrecoverable.
+                    level().addFreshEntity(new ItemEntity(level(), getX(), getY(), getZ(), rocketItem));
                 }
                 discard();
                 return;
