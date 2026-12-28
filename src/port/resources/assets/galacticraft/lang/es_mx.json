@@ -11,5 +11,6 @@
   "message.galacticraft.tank_full": "El tanque de oxígeno está lleno",
   "message.galacticraft.generator_empty": "El generador de oxígeno está vacío",
   "message.galacticraft.tank_filled": "Oxígeno: %1$s / %2$s",
-  "tooltip.galacticraft.oxygen": "Oxígeno: %1$s / %2$s"
+  "tooltip.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
+  "hud.galacticraft.oxygen": "Oxígeno: %1$s / %2$s"
 }
