@@ -119,5 +119,9 @@ public final class Tier1RocketEntity extends Entity {
         return level().getBlockState(blockPosition().below()).blocksMotion();
     }
 
-    public double getPassengersRidingOffset() { return 1.65D; }
+    @Override
+    public Vec3 getPassengerRidingPosition(Entity passenger) {
+        // Keep the pilot centered above the rocket body while it flies.
+        return position().add(0.0D, 1.65D, 0.0D);
+    }
 }
