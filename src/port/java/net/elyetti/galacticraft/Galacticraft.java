@@ -1,5 +1,6 @@
 package net.elyetti.galacticraft;
 
+import net.elyetti.galacticraft.network.NetworkHandler;
 import net.elyetti.galacticraft.registry.ModBlocks;
 import net.elyetti.galacticraft.registry.ModBlockEntities;
 import net.elyetti.galacticraft.registry.ModCreativeTabs;
@@ -20,5 +21,6 @@ public final class Galacticraft {
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITY_TYPES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
+        NetworkHandler.register();
     }
 }
