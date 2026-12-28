@@ -34,5 +34,7 @@
   "message.galacticraft.launch_pad_occupied": "Ya hay un cohete instalado en esta plataforma",
   "message.galacticraft.rocket_installed": "Cohete de nivel 1 instalado en la plataforma",
   "message.galacticraft.launch_not_ready": "Lanzamiento no disponible: instala un cohete de nivel 1 y agrega al menos 1,000 de combustible",
-  "message.galacticraft.launch_ready": "Verificación completada. El cohete y el combustible están listos"
+  "message.galacticraft.launch_ready": "Verificación completada. El cohete y el combustible están listos",
+  "message.galacticraft.rocket_launched": "¡Cohete de nivel 1 lanzado! La representación del vuelo es una versión preliminar",
+  "message.galacticraft.launch_failed": "No se pudo generar el cohete; se devolvió el combustible"
 }
