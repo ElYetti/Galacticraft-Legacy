@@ -8,6 +8,11 @@
           "type": "minecraft:item",
           "name": "galacticraft:rocket_launch_pad"
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
       ]
     }
   ]
