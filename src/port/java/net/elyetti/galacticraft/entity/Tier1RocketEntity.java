@@ -81,7 +81,7 @@ public final class Tier1RocketEntity extends ItemEntity {
 
             double horizontalX = 0.0D;
             double horizontalZ = 0.0D;
-            if (pilot != null && !isDescending()) {
+            if (pilot != null && !isRocketDescending()) {
                 Vec3 look = pilot.getLookAngle();
                 Vec3 horizontal = new Vec3(look.x, 0.0D, look.z);
                 if (horizontal.lengthSqr() > 1.0E-5D) {
@@ -93,12 +93,12 @@ public final class Tier1RocketEntity extends ItemEntity {
                 setYHeadRot(pilot.getYRot());
             }
 
-            if (!isDescending() && getRemainingFuel() > 0 && tickCount % 20 == 0) {
+            if (!isRocketDescending() && getRemainingFuel() > 0 && tickCount % 20 == 0) {
                 level().playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH,
                         SoundSource.PLAYERS, 0.45F, 0.75F + random.nextFloat() * 0.15F);
             }
 
-            if (!isDescending()) {
+            if (!isRocketDescending()) {
                 if (getRemainingFuel() <= 0) {
                     entityData.set(DATA_DESCENDING, true);
                 } else {
@@ -110,7 +110,7 @@ public final class Tier1RocketEntity extends ItemEntity {
                 }
             }
 
-            if (isDescending()) {
+            if (isRocketDescending()) {
                 setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
                 if (hasLandingSurface()) {
                     setDeltaMovement(Vec3.ZERO);
@@ -128,7 +128,7 @@ public final class Tier1RocketEntity extends ItemEntity {
         setNoGravity(true);
     }
 
-    private boolean isDescending() {
+    private boolean isRocketDescending() {
         return entityData.get(DATA_DESCENDING);
     }
 
