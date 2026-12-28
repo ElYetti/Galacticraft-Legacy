@@ -3,6 +3,8 @@ package net.elyetti.galacticraft.event;
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.item.OxygenTankItem;
 import net.elyetti.galacticraft.network.NetworkHandler;
+import net.elyetti.galacticraft.oxygen.RoomOxygenManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
@@ -22,15 +24,14 @@ public final class PlayerOxygenHandler {
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.side != LogicalSide.SERVER || event.phase != TickEvent.Phase.END) return;
+        if (!(event.player instanceof ServerPlayer player)) return;
 
-        Player player = event.player;
         if (player.tickCount % 20 != 0
                 && (player.isCreative() || player.isSpectator() || !isVacuumDimension(player))) return;
 
         if (player.isCreative() || player.isSpectator() || !isVacuumDimension(player)) {
             if (player.tickCount % 20 == 0) {
-                NetworkHandler.sendOxygen((net.minecraft.server.level.ServerPlayer) player,
-                        0, PLAYER_OXYGEN_CAPACITY, false);
+                NetworkHandler.sendOxygen(player, 0, PLAYER_OXYGEN_CAPACITY, false);
             }
             return;
         }
@@ -39,20 +40,25 @@ public final class PlayerOxygenHandler {
         int oxygen = Math.max(0, Math.min(PLAYER_OXYGEN_CAPACITY,
                 data.getInt(OXYGEN_DATA_KEY)));
 
-        if (oxygen <= TANK_REFILL_AMOUNT) {
+        boolean roomSuppliedOxygen = false;
+        if (player.tickCount % OXYGEN_DRAIN_INTERVAL == 0 && oxygen < PLAYER_OXYGEN_CAPACITY) {
+            roomSuppliedOxygen = RoomOxygenManager.tryConsumeRoomOxygen(player);
+            if (roomSuppliedOxygen) oxygen++;
+        }
+
+        if (!roomSuppliedOxygen && oxygen <= TANK_REFILL_AMOUNT) {
             int supplied = consumeFromInventory(player, TANK_REFILL_AMOUNT);
             oxygen = Math.min(PLAYER_OXYGEN_CAPACITY, oxygen + supplied);
         }
 
-        if (player.tickCount % OXYGEN_DRAIN_INTERVAL == 0 && oxygen > 0) {
+        if (!roomSuppliedOxygen && player.tickCount % OXYGEN_DRAIN_INTERVAL == 0 && oxygen > 0) {
             oxygen--;
         }
 
         data.putInt(OXYGEN_DATA_KEY, oxygen);
 
         if (player.tickCount % 20 == 0) {
-            NetworkHandler.sendOxygen((net.minecraft.server.level.ServerPlayer) player,
-                    oxygen, PLAYER_OXYGEN_CAPACITY, true);
+            NetworkHandler.sendOxygen(player, oxygen, PLAYER_OXYGEN_CAPACITY, true);
             if (oxygen == 0) {
                 player.hurt(player.damageSources().drown(), 1.0F);
             }
