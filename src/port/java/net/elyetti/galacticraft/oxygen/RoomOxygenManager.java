@@ -1,5 +1,6 @@
 package net.elyetti.galacticraft.oxygen;
 
+import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,6 +11,9 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -21,12 +25,18 @@ import java.util.Set;
 import java.util.UUID;
 
 /** Bounded room search for the first pressurization prototype. */
+@Mod.EventBusSubscriber(modid = Galacticraft.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RoomOxygenManager {
     private static final int MAX_ROOM_BLOCKS = 512;
     private static final long CACHE_TICKS = 20L;
     private static final Map<UUID, CachedRoom> ROOM_CACHE = new HashMap<>();
 
     private RoomOxygenManager() {}
+
+    @SubscribeEvent
+    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        ROOM_CACHE.remove(event.getEntity().getUUID());
+    }
 
     public static boolean isPlayerInSealedRoom(Player player) {
         if (!(player.level() instanceof ServerLevel level)) return false;
