@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 
 public final class Tier1RocketRenderer extends EntityRenderer<Tier1RocketEntity, EntityRenderState> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
@@ -31,6 +32,7 @@ public final class Tier1RocketRenderer extends EntityRenderer<Tier1RocketEntity,
     public void render(EntityRenderState state, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         poseStack.translate(0.0D, 1.5D, 0.0D);
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
         model.setupAnim(state);
         model.renderToBuffer(poseStack, buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
                 packedLight, OverlayTexture.NO_OVERLAY);
