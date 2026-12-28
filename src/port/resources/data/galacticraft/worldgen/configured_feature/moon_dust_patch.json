@@ -15,7 +15,7 @@
     "targets": [
       {
         "predicate_type": "minecraft:matching_blocks",
-        "blocks": "minecraft:stone"
+        "blocks": "galacticraft:moon_stone"
       }
     ]
   }
