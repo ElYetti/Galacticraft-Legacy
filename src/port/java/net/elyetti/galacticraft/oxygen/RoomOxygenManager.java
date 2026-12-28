@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -36,6 +37,21 @@ public final class RoomOxygenManager {
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         ROOM_CACHE.remove(event.getEntity().getUUID());
+    }
+
+    /**
+     * A room can become exposed or sealed when a boundary block changes.
+     * Drop cached scans immediately rather than allowing stale pressure data
+     * to remain valid for the rest of the cache window.
+     */
+    @SubscribeEvent
+    public static void onBlockBroken(BlockEvent.BreakEvent event) {
+        ROOM_CACHE.clear();
+    }
+
+    @SubscribeEvent
+    public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
+        ROOM_CACHE.clear();
     }
 
     /**
