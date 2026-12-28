@@ -15,5 +15,6 @@
   "message.galacticraft.tank_filled": "Oxígeno: %1$s / %2$s",
   "tooltip.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
   "hud.galacticraft.oxygen": "Oxígeno: %1$s / %2$s",
-  "block.galacticraft.moon_dust": "Polvo lunar"
+  "block.galacticraft.moon_dust": "Polvo lunar",
+  "block.galacticraft.moon_basalt": "Basalto lunar"
 }
