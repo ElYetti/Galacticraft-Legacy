@@ -1,8 +1,12 @@
 package net.elyetti.galacticraft.entity;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -11,6 +15,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -22,7 +28,11 @@ public final class Tier1RocketEntity extends Entity {
     private static final double STEERING_SPEED = 0.075D;
     private static final double DESCENT_SPEED = -0.08D;
     private static final double PROTOTYPE_CEILING = 320.0D;
+    private static final double OVERWORLD_TRANSFER_ALTITUDE = 280.0D;
+    private static final double MOON_TRANSFER_ALTITUDE = 220.0D;
     private static final int FUEL_TICKS_PER_UNIT = 20;
+    private static final ResourceKey<Level> MOON_DIMENSION = ResourceKey.create(
+            Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("galacticraft", "moon"));
 
     private static final EntityDataAccessor<Integer> DATA_REMAINING_FUEL =
             SynchedEntityData.defineId(Tier1RocketEntity.class, EntityDataSerializers.INT);
@@ -30,6 +40,7 @@ public final class Tier1RocketEntity extends Entity {
             SynchedEntityData.defineId(Tier1RocketEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int fuelTickCounter;
+    private boolean flightTransitioned;
 
     public Tier1RocketEntity(EntityType<? extends Tier1RocketEntity> entityType, Level level) {
         super(entityType, level);
@@ -47,6 +58,7 @@ public final class Tier1RocketEntity extends Entity {
         entityData.set(DATA_REMAINING_FUEL, Math.max(0, tag.getInt("RemainingFuel")));
         entityData.set(DATA_DESCENDING, tag.getBoolean("Descending"));
         fuelTickCounter = Math.max(0, tag.getInt("FuelTickCounter")) % FUEL_TICKS_PER_UNIT;
+        flightTransitioned = tag.getBoolean("FlightTransitioned");
     }
 
     @Override
@@ -54,11 +66,13 @@ public final class Tier1RocketEntity extends Entity {
         tag.putInt("RemainingFuel", getRemainingFuel());
         tag.putBoolean("Descending", isRocketDescending());
         tag.putInt("FuelTickCounter", fuelTickCounter);
+        tag.putBoolean("FlightTransitioned", flightTransitioned);
     }
 
     public void setFlightFuel(int amount) {
         entityData.set(DATA_REMAINING_FUEL, Math.max(0, amount));
         fuelTickCounter = 0;
+        flightTransitioned = false;
         entityData.set(DATA_DESCENDING, false);
     }
 
@@ -120,6 +134,8 @@ public final class Tier1RocketEntity extends Entity {
             }
         }
 
+        if (!isRocketDescending() && tryDimensionTransfer()) return;
+
         if (isRocketDescending()) {
             setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
             if (hasLandingSurface()) {
@@ -130,6 +146,48 @@ public final class Tier1RocketEntity extends Entity {
         else setDeltaMovement(horizontalX, 0.0D, horizontalZ);
 
         move(MoverType.SELF, getDeltaMovement());
+    }
+
+    /**
+     * Transfers the complete vehicle/passenger tree at the edge of the atmosphere.
+     * The destination is selected from the current dimension, so a launch from
+     * the Moon returns to the Overworld and a launch from the Overworld reaches the Moon.
+     */
+    private boolean tryDimensionTransfer() {
+        if (flightTransitioned || !(level() instanceof ServerLevel source)) return false;
+
+        ResourceKey<Level> destinationKey;
+        if (source.dimension().equals(Level.OVERWORLD) && getY() >= OVERWORLD_TRANSFER_ALTITUDE) {
+            destinationKey = MOON_DIMENSION;
+        } else if (source.dimension().equals(MOON_DIMENSION) && getY() >= MOON_TRANSFER_ALTITUDE) {
+            destinationKey = Level.OVERWORLD;
+        } else {
+            return false;
+        }
+
+        ServerLevel destination = source.getServer().getLevel(destinationKey);
+        if (destination == null) return false;
+
+        int x = BlockPos.containing(getX(), getY(), getZ()).getX();
+        int z = BlockPos.containing(getX(), getY(), getZ()).getZ();
+        double landingAltitude = destination.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 80.0D;
+        TeleportTransition transition = new TeleportTransition(
+                destination,
+                new Vec3(getX(), landingAltitude, getZ()),
+                Vec3.ZERO,
+                getYRot(),
+                getXRot(),
+                TeleportTransition.DO_NOTHING
+        );
+
+        setDescending(true);
+        Entity transferred = teleport(transition);
+        if (transferred instanceof Tier1RocketEntity rocket) {
+            rocket.flightTransitioned = true;
+            rocket.setDescending(true);
+            rocket.setDeltaMovement(0.0D, DESCENT_SPEED, 0.0D);
+        }
+        return transferred != null;
     }
 
     private boolean hasLandingSurface() {
