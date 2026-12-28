@@ -15,7 +15,21 @@
     }
   },
   "carvers": {},
-  "features": [],
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "galacticraft:moon_dust_patch"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
   "spawners": {
     "ambient": [],
     "axolotls": [],
