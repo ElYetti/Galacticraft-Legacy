@@ -15,13 +15,16 @@ public final class ClientOxygenHud {
     private static int oxygen;
     private static int capacity = 300;
     private static boolean active;
+    private static boolean pressurized;
 
     private ClientOxygenHud() {}
 
-    public static void update(int currentOxygen, int maxOxygen, boolean isActive) {
+    public static void update(int currentOxygen, int maxOxygen, boolean isActive,
+                              boolean isPressurized) {
         capacity = Math.max(1, maxOxygen);
         oxygen = Math.max(0, Math.min(capacity, currentOxygen));
         active = isActive;
+        pressurized = isPressurized;
     }
 
     @SubscribeEvent
@@ -38,18 +41,21 @@ public final class ClientOxygenHud {
 
         int x = minecraft.getWindow().getGuiScaledWidth() / 2 + 10;
         int y = minecraft.getWindow().getGuiScaledHeight() - 48;
-        int width = 92;
+        int width = 112;
         int barWidth = (width - 4) * oxygen / capacity;
         int color = oxygen <= capacity / 4 ? 0xFFE34B4B : 0xFF55D6E8;
 
-        graphics.fill(x, y, x + width, y + 18, 0xA9000000);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 17, 0xFF252B32);
-        graphics.fill(x + 2, y + 10, x + width - 2, y + 15, 0xFF101418);
-        if (barWidth > 0) {
-            graphics.fill(x + 2, y + 10, x + 2 + barWidth, y + 15, color);
-        }
+        graphics.fill(x, y, x + width, y + 27, 0xA9000000);
+        graphics.fill(x + 1, y + 1, x + width - 1, y + 26, 0xFF252B32);
+        graphics.fill(x + 2, y + 20, x + width - 2, y + 25, 0xFF101418);
+        if (barWidth > 0) graphics.fill(x + 2, y + 20, x + 2 + barWidth, y + 25, color);
+
         graphics.drawString(minecraft.font,
                 Component.translatable("hud.galacticraft.oxygen", oxygen, capacity),
                 x + 4, y + 2, 0xFFFFFFFF, false);
+        graphics.drawString(minecraft.font,
+                Component.translatable(pressurized
+                        ? "hud.galacticraft.pressurized" : "hud.galacticraft.suit"),
+                x + 4, y + 11, pressurized ? 0xFF75E6A5 : 0xFFB8C7D8, false);
     }
 }
