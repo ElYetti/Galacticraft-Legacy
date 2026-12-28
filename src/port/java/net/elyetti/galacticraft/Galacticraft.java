@@ -1,0 +1,18 @@
+package net.elyetti.galacticraft;
+
+import net.elyetti.galacticraft.registry.ModBlocks;
+import net.elyetti.galacticraft.registry.ModItems;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+@Mod(Galacticraft.MOD_ID)
+public final class Galacticraft {
+    public static final String MOD_ID = "galacticraft";
+
+    public Galacticraft() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModBlocks.BLOCKS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+    }
+}
