@@ -25,13 +25,14 @@ public final class NetworkHandler {
                 .decoder(OxygenSyncPacket::decode)
                 .consumerMainThread((packet, context) -> DistExecutor.unsafeRunWhenOn(
                         Dist.CLIENT,
-                        () -> () -> ClientOxygenHud.update(
-                                packet.oxygen(), packet.capacity(), packet.active())))
+                        () -> () -> ClientOxygenHud.update(packet.oxygen(), packet.capacity(),
+                                packet.active(), packet.pressurized())))
                 .add();
     }
 
-    public static void sendOxygen(ServerPlayer player, int oxygen, int capacity, boolean active) {
-        CHANNEL.send(new OxygenSyncPacket(oxygen, capacity, active),
+    public static void sendOxygen(ServerPlayer player, int oxygen, int capacity,
+                                  boolean active, boolean pressurized) {
+        CHANNEL.send(new OxygenSyncPacket(oxygen, capacity, active, pressurized),
                 PacketDistributor.PLAYER.with(player));
     }
 }
