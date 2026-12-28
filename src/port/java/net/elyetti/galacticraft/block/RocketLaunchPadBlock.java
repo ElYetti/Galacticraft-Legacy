@@ -49,6 +49,7 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
         Tier1RocketEntity rocket = new Tier1RocketEntity(ModEntities.TIER1_ROCKET.get(), level);
         rocket.setPos(pos.getX() + 0.5D, pos.getY() + 1.1D, pos.getZ() + 0.5D);
         rocket.setNoGravity(true);
+        rocket.setFlightFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
 
         if (level.addFreshEntity(rocket)) {
             player.startRiding(rocket);
