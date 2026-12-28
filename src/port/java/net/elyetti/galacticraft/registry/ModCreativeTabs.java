@@ -1,16 +1,16 @@
 package net.elyetti.galacticraft.registry;
 
 import net.elyetti.galacticraft.Galacticraft;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> TABS =
-            DeferredRegister.create(ForgeRegistries.CREATIVE_MODE_TABS, Galacticraft.MOD_ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Galacticraft.MOD_ID);
 
     public static final RegistryObject<CreativeModeTab> GALACTICRAFT = TABS.register("galacticraft",
             () -> CreativeModeTab.builder()
