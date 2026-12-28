@@ -27,5 +27,10 @@
   "item.galacticraft.tier1_rocket": "Tier 1 Rocket",
   "item.galacticraft.rocket_fuel": "Rocket Fuel",
   "message.galacticraft.launch_pad_fuel": "Launch pad fuel: %1$s / %2$s",
-  "message.galacticraft.launch_pad_full": "The launch pad fuel tank is full"
+  "message.galacticraft.launch_pad_full": "The launch pad fuel tank is full",
+  "message.galacticraft.launch_pad_status": "Launch pad fuel: %1$s / %2$s | Rocket: %3$s",
+  "message.galacticraft.rocket_present": "installed",
+  "message.galacticraft.rocket_missing": "not installed",
+  "message.galacticraft.launch_pad_occupied": "A rocket is already installed on this launch pad",
+  "message.galacticraft.rocket_installed": "Tier 1 rocket installed on launch pad"
 }
