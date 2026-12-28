@@ -34,6 +34,8 @@ public final class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of().strength(2.2F).sound(SoundType.STONE)));
     public static final RegistryObject<Block> MOON_DUST = BLOCKS.register("moon_dust",
             () -> new MoonDustBlock(BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.SAND)));
+    public static final RegistryObject<Block> ROCKET_LAUNCH_PAD = BLOCKS.register("rocket_launch_pad",
+            () -> new Block(BlockBehaviour.Properties.of().strength(3.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     private ModBlocks() {}
 }
