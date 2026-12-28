@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,10 +36,13 @@ public final class RoomOxygenManager {
         if (!(player.level() instanceof ServerLevel level)) return false;
 
         UUID playerId = player.getUUID();
+        BlockPos playerPosition = player.blockPosition();
         CachedRoom room = ROOM_CACHE.get(playerId);
-        if (room == null || room.dimension() != level.dimension()
-                || level.getGameTime() >= room.expiresAt()) {
-            room = scanRoom(level, player.blockPosition());
+        if (room == null
+                || !room.dimension().equals(level.dimension())
+                || level.getGameTime() >= room.expiresAt()
+                || !room.interior().contains(playerPosition)) {
+            room = scanRoom(level, playerPosition);
             ROOM_CACHE.put(playerId, room);
         }
 
@@ -59,7 +61,7 @@ public final class RoomOxygenManager {
     private static CachedRoom scanRoom(ServerLevel level, BlockPos origin) {
         long expiresAt = level.getGameTime() + CACHE_TICKS;
         if (!level.hasChunkAt(origin) || isAirtight(level, origin)) {
-            return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+            return new CachedRoom(level.dimension(), expiresAt, false, Set.of(), List.of());
         }
 
         Queue<BlockPos> pending = new ArrayDeque<>();
@@ -71,14 +73,14 @@ public final class RoomOxygenManager {
             BlockPos current = pending.remove();
             if (!visited.add(current)) continue;
             if (visited.size() > MAX_ROOM_BLOCKS) {
-                return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+                return new CachedRoom(level.dimension(), expiresAt, false, Set.of(), List.of());
             }
 
             for (Direction direction : Direction.values()) {
                 BlockPos next = current.relative(direction).immutable();
                 if (visited.contains(next)) continue;
                 if (!level.hasChunkAt(next)) {
-                    return new CachedRoom(level.dimension(), expiresAt, false, List.of());
+                    return new CachedRoom(level.dimension(), expiresAt, false, Set.of(), List.of());
                 }
 
                 BlockEntity blockEntity = level.getBlockEntity(next);
@@ -94,7 +96,7 @@ public final class RoomOxygenManager {
         }
 
         return new CachedRoom(level.dimension(), expiresAt, true,
-                List.copyOf(generators));
+                Set.copyOf(visited), List.copyOf(generators));
     }
 
     private static boolean isAirtight(ServerLevel level, BlockPos pos) {
@@ -112,5 +114,6 @@ public final class RoomOxygenManager {
     }
 
     private record CachedRoom(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,
-                              long expiresAt, boolean sealed, List<BlockPos> generators) {}
+                              long expiresAt, boolean sealed, Set<BlockPos> interior,
+                              List<BlockPos> generators) {}
 }
