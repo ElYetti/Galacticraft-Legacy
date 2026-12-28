@@ -1,8 +1,12 @@
 package net.elyetti.galacticraft.block;
 
 import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
+import net.elyetti.galacticraft.registry.ModEntities;
+import net.elyetti.galacticraft.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,17 +31,35 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
             return InteractionResult.SUCCESS;
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof RocketLaunchPadBlockEntity launchPad) {
-            launchPad.showFuelStatus(player);
-            if (!launchPad.isReadyForLaunch()) {
-                player.displayClientMessage(
-                        net.minecraft.network.chat.Component.translatable("message.galacticraft.launch_not_ready"), true);
-            } else {
-                player.displayClientMessage(
-                        net.minecraft.network.chat.Component.translatable("message.galacticraft.launch_ready"), true);
-            }
+        if (!(blockEntity instanceof RocketLaunchPadBlockEntity launchPad)) {
+            return InteractionResult.PASS;
+        }
+
+        launchPad.showFuelStatus(player);
+        if (!launchPad.isReadyForLaunch()) {
+            player.displayClientMessage(Component.translatable("message.galacticraft.launch_not_ready"), true);
             return InteractionResult.CONSUME;
         }
-        return InteractionResult.PASS;
+
+        if (!launchPad.consumeLaunchFuel()) {
+            player.displayClientMessage(Component.translatable("message.galacticraft.launch_not_ready"), true);
+            return InteractionResult.CONSUME;
+        }
+
+        ItemEntity rocket = new ItemEntity(ModEntities.TIER1_ROCKET.get(), level);
+        rocket.setItem(ModItems.TIER1_ROCKET.get().getDefaultInstance());
+        rocket.setPos(pos.getX() + 0.5D, pos.getY() + 1.1D, pos.getZ() + 0.5D);
+        rocket.setNoGravity(true);
+        rocket.setPickUpDelay(40);
+        rocket.setDeltaMovement(0.0D, 0.42D, 0.0D);
+
+        if (level.addFreshEntity(rocket)) {
+            launchPad.unloadRocket();
+            player.displayClientMessage(Component.translatable("message.galacticraft.rocket_launched"), true);
+        } else {
+            launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER);
+            player.displayClientMessage(Component.translatable("message.galacticraft.launch_failed"), true);
+        }
+        return InteractionResult.CONSUME;
     }
 }
