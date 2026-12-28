@@ -10,5 +10,6 @@
   "block.galacticraft.energy_storage": "Energy Storage",
   "message.galacticraft.tank_full": "Oxygen tank is full",
   "message.galacticraft.generator_empty": "The oxygen generator is empty",
-  "message.galacticraft.tank_filled": "Oxygen: %1$s / %2$s"
+  "message.galacticraft.tank_filled": "Oxygen: %1$s / %2$s",
+  "tooltip.galacticraft.oxygen": "Oxygen: %1$s / %2$s"
 }
