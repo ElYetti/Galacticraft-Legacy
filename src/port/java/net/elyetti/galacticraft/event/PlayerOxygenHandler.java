@@ -2,7 +2,7 @@ package net.elyetti.galacticraft.event;
 
 import net.elyetti.galacticraft.Galacticraft;
 import net.elyetti.galacticraft.item.OxygenTankItem;
-import net.minecraft.network.chat.Component;
+import net.elyetti.galacticraft.network.NetworkHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
@@ -24,7 +24,16 @@ public final class PlayerOxygenHandler {
         if (event.side != LogicalSide.SERVER || event.phase != TickEvent.Phase.END) return;
 
         Player player = event.player;
-        if (player.isCreative() || player.isSpectator() || !isVacuumDimension(player)) return;
+        if (player.tickCount % 20 != 0
+                && (player.isCreative() || player.isSpectator() || !isVacuumDimension(player))) return;
+
+        if (player.isCreative() || player.isSpectator() || !isVacuumDimension(player)) {
+            if (player.tickCount % 20 == 0) {
+                NetworkHandler.sendOxygen((net.minecraft.server.level.ServerPlayer) player,
+                        0, PLAYER_OXYGEN_CAPACITY, false);
+            }
+            return;
+        }
 
         var data = player.getPersistentData();
         int oxygen = Math.max(0, Math.min(PLAYER_OXYGEN_CAPACITY,
@@ -42,8 +51,8 @@ public final class PlayerOxygenHandler {
         data.putInt(OXYGEN_DATA_KEY, oxygen);
 
         if (player.tickCount % 20 == 0) {
-            player.displayClientMessage(Component.translatable(
-                    "hud.galacticraft.oxygen", oxygen, PLAYER_OXYGEN_CAPACITY), true);
+            NetworkHandler.sendOxygen((net.minecraft.server.level.ServerPlayer) player,
+                    oxygen, PLAYER_OXYGEN_CAPACITY, true);
             if (oxygen == 0) {
                 player.hurt(player.damageSources().drown(), 1.0F);
             }
