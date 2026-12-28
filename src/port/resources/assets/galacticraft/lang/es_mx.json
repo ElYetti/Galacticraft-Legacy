@@ -21,5 +21,6 @@
   "item.galacticraft.raw_silicon": "Silicio en bruto",
   "item.galacticraft.silicon_ingot": "Lingote de silicio",
   "item.galacticraft.rocket_engine": "Motor de cohete",
-  "item.galacticraft.rocket_fins": "Aletas de cohete"
+  "item.galacticraft.rocket_fins": "Aletas de cohete",
+  "item.galacticraft.rocket_nose_cone": "Punta de cohete"
 }
