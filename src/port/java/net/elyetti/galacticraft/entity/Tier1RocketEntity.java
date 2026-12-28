@@ -93,14 +93,14 @@ public final class Tier1RocketEntity extends ItemEntity {
                 setYHeadRot(pilot.getYRot());
             }
 
-            if (!descending && getRemainingFuel() > 0 && tickCount % 20 == 0) {
+            if (!isDescending() && getRemainingFuel() > 0 && tickCount % 20 == 0) {
                 level().playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH,
                         SoundSource.PLAYERS, 0.45F, 0.75F + random.nextFloat() * 0.15F);
             }
 
-            if (!descending) {
+            if (!isDescending()) {
                 if (getRemainingFuel() <= 0) {
-                    descending = true;
+                    entityData.set(DATA_DESCENDING, true);
                 } else {
                     fuelTickCounter++;
                     if (fuelTickCounter >= FUEL_TICKS_PER_UNIT) {
@@ -110,7 +110,7 @@ public final class Tier1RocketEntity extends ItemEntity {
                 }
             }
 
-            if (descending) {
+            if (isDescending()) {
                 setDeltaMovement(horizontalX, hasLandingSurface() ? 0.0D : DESCENT_SPEED, horizontalZ);
                 if (hasLandingSurface()) {
                     setDeltaMovement(Vec3.ZERO);
