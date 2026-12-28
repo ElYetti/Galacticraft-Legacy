@@ -1,6 +1,7 @@
 package net.galacticraft.expanded.registry;
 
 import net.galacticraft.expanded.Galacticraft;
+import net.galacticraft.expanded.block.OxygenGeneratorBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -13,11 +14,7 @@ public final class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, Galacticraft.MOD_ID);
 
     public static final RegistryObject<Block> OXYGEN_GENERATOR = BLOCKS.register(
-            "oxygen_generator",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(3.5F)
-                    .sound(SoundType.METAL)
-                    .requiresCorrectToolForDrops()));
+            "oxygen_generator", OxygenGeneratorBlock::new);
 
     public static final RegistryObject<Block> LAUNCH_PAD = BLOCKS.register(
             "launch_pad",
