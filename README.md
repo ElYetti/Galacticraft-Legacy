@@ -49,3 +49,8 @@ The oxygen generator now exposes the Forge Energy capability. It accepts up to 1
 ### Solar panel prototype
 
 Added a craftable Solar Panel block with a registered block entity and Forge Energy output capability. It generates 8 FE per server tick while it is daytime, has direct sky access, and is not raining at its position. Its internal buffer stores up to 20,000 FE and persists across world saves. The panel only outputs energy; it does not accept energy. The current model is a simple vanilla glass placeholder pending the custom Galacticraft machine model and texture pass.
+
+
+### Energy storage block prototype
+
+Added a craftable Energy Storage block with a 1,000,000 FE internal buffer. It exposes Forge Energy input and output on all sides, with a transfer limit of 2,000 FE per operation, and persists its stored energy across world saves. It can receive energy from the Solar Panel and supply compatible consumers such as the Oxygen Generator through an external Forge Energy cable or another compatible block. A dedicated GUI and custom model/texture are still pending; the current block model is a vanilla placeholder.
