@@ -107,10 +107,10 @@ public final class RoomOxygenManager {
         if (state.hasProperty(DoorBlock.OPEN)) return !state.getValue(DoorBlock.OPEN);
         if (state.hasProperty(TrapDoorBlock.OPEN)) return !state.getValue(TrapDoorBlock.OPEN);
         if (state.hasProperty(FenceGateBlock.OPEN)) return !state.getValue(FenceGateBlock.OPEN);
-        for (Direction direction : Direction.values()) {
-            if (!state.isFaceSturdy(level, pos, direction)) return false;
-        }
-        return true;
+        // Use the actual collision volume rather than six sturdy-face checks.
+        // This accepts full-cube glass and other solid airtight blocks while
+        // continuing to reject panes, slabs, stairs, and other partial shapes.
+        return state.isCollisionShapeFullBlock(level, pos);
     }
 
     private record CachedRoom(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension,
