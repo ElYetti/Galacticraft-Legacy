@@ -26,6 +26,8 @@ public final class SolarPanelBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, SolarPanelBlockEntity panel) {
+        if (level.isClientSide) return;
+
         if (level.isDay() && level.canSeeSky(pos) && !level.isRainingAt(pos)) {
             panel.energyStorage.generate(GENERATION_PER_TICK);
         }
@@ -45,8 +47,11 @@ public final class SolarPanelBlockEntity extends BlockEntity {
                 if (accepted <= 0) return;
 
                 int extracted = panel.energyStorage.extractEnergy(accepted, false);
-                if (extracted > 0) {
-                    target.receiveEnergy(extracted, false);
+                if (extracted <= 0) return;
+
+                int inserted = target.receiveEnergy(extracted, false);
+                if (inserted < extracted) {
+                    panel.energyStorage.restoreEnergy(extracted - inserted);
                 }
             });
         }
@@ -83,6 +88,13 @@ public final class SolarPanelBlockEntity extends BlockEntity {
             int generated = Math.min(amount, ENERGY_CAPACITY - energy);
             if (generated > 0) {
                 energy += generated;
+                setChanged();
+            }
+        }
+
+        private void restoreEnergy(int amount) {
+            if (amount > 0) {
+                energy = Math.min(ENERGY_CAPACITY, energy + amount);
                 setChanged();
             }
         }
