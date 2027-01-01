@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "galacticraft:titanium_ore",
+    "galacticraft:moon_silicon_ore",
+    "galacticraft:rocket_launch_pad"
+  ]
+}
