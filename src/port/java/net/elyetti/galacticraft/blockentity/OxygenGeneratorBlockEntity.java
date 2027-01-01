@@ -87,8 +87,12 @@ public final class OxygenGeneratorBlockEntity extends BlockEntity {
         machine.productionTicks++;
         if (machine.productionTicks >= PRODUCTION_INTERVAL) {
             machine.productionTicks = 0;
-            if (machine.energyStorage.consumeEnergy(ENERGY_PER_INTERVAL)) {
-                machine.addOxygen(OXYGEN_PER_INTERVAL);
+            int oxygenToProduce = Math.min(OXYGEN_PER_INTERVAL,
+                    OXYGEN_CAPACITY - machine.storedOxygen);
+            int energyRequired = (oxygenToProduce * ENERGY_PER_INTERVAL
+                    + OXYGEN_PER_INTERVAL - 1) / OXYGEN_PER_INTERVAL;
+            if (oxygenToProduce > 0 && machine.energyStorage.consumeEnergy(energyRequired)) {
+                machine.addOxygen(oxygenToProduce);
             }
         }
     }
