@@ -2,6 +2,7 @@ package net.elyetti.galacticraft.block;
 
 import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
 import net.elyetti.galacticraft.registry.ModEntities;
+import net.elyetti.galacticraft.registry.ModItems;
 import net.elyetti.galacticraft.entity.Tier1RocketEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -11,6 +12,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -23,6 +25,21 @@ public final class RocketLaunchPadBlock extends Block implements EntityBlock {
             Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("galacticraft", "moon"));
     public RocketLaunchPadBlock(BlockBehaviour.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!level.isClientSide && state.getBlock() != newState.getBlock()
+                && level.getBlockEntity(pos) instanceof RocketLaunchPadBlockEntity launchPad) {
+            if (launchPad.hasRocketLoaded()) {
+                Block.popResource(level, pos, new ItemStack(ModItems.TIER1_ROCKET.get()));
+            }
+            int fuelCanisters = launchPad.getStoredFuel() / RocketLaunchPadBlockEntity.FUEL_PER_CANISTER;
+            if (fuelCanisters > 0) {
+                Block.popResource(level, pos, new ItemStack(ModItems.ROCKET_FUEL.get(), fuelCanisters));
+            }
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override
