@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
@@ -21,6 +22,43 @@ public final class EnergyStorageBlockEntity extends BlockEntity {
 
     public EnergyStorageBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ENERGY_STORAGE.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, EnergyStorageBlockEntity battery) {
+        if (level.isClientSide || battery.energyStorage.getEnergyStored() <= 0) return;
+
+        int remaining = MAX_TRANSFER;
+        for (Direction direction : Direction.values()) {
+            if (remaining <= 0) break;
+
+            BlockEntity neighbor = level.getBlockEntity(pos.relative(direction));
+            if (neighbor == null || neighbor.isRemoved()
+                    || neighbor instanceof EnergyStorageBlockEntity) continue;
+
+            LazyOptional<IEnergyStorage> targetCapability =
+                    neighbor.getCapability(ForgeCapabilities.ENERGY, direction.getOpposite());
+            int budget = remaining;
+            int[] transferred = {0};
+
+            targetCapability.ifPresent(target -> {
+                int available = battery.energyStorage.extractEnergy(budget, true);
+                if (available <= 0) return;
+
+                int accepted = target.receiveEnergy(available, true);
+                if (accepted <= 0) return;
+
+                int extracted = battery.energyStorage.extractEnergy(accepted, false);
+                if (extracted <= 0) return;
+
+                int inserted = target.receiveEnergy(extracted, false);
+                if (inserted < extracted) {
+                    battery.energyStorage.restoreEnergy(extracted - inserted);
+                }
+                transferred[0] = Math.max(0, Math.min(extracted, inserted));
+            });
+
+            remaining -= transferred[0];
+        }
     }
 
     public int getEnergyStored() {
@@ -97,6 +135,13 @@ public final class EnergyStorageBlockEntity extends BlockEntity {
         @Override
         public boolean canReceive() {
             return energy < ENERGY_CAPACITY;
+        }
+
+        private void restoreEnergy(int amount) {
+            if (amount > 0) {
+                energy = Math.min(ENERGY_CAPACITY, energy + amount);
+                setChanged();
+            }
         }
 
         private void setEnergy(int value) {
