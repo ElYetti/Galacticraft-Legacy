@@ -68,6 +68,42 @@ jobs:
               print(f"Validated {len(json_files)} JSON resources in {jar_path}")
               print("Required mod metadata, main class, Spanish language file, and Moon data are present.")
           PY
+      - name: Check gameplay safety invariants
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          checks = {
+              "src/port/java/net/elyetti/galacticraft/event/PlayerOxygenHandler.java": [
+                  "player.tickCount % 20 == 0",
+                  "consumeFromInventory(player, TANK_REFILL_AMOUNT)",
+              ],
+              "src/port/java/net/elyetti/galacticraft/oxygen/RoomOxygenManager.java": [
+                  "MAX_ROOM_BLOCKS = 512",
+                  "!level.hasChunkAt(next)",
+                  "level.getGameTime() >= room.expiresAt()",
+              ],
+              "src/port/java/net/elyetti/galacticraft/block/RocketLaunchPadBlock.java": [
+                  "launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER)",
+                  "if (spawned) {",
+                  "rocket.discard();",
+              ],
+              "src/port/java/net/elyetti/galacticraft/entity/Tier1RocketEntity.java": [
+                  "A dismounted or absent pilot must not make the vehicle unrecoverable.",
+                  "rocket.flightTransitioned = true;",
+                  "destination == null",
+              ],
+          }
+          failures = []
+          for filename, required in checks.items():
+              source = Path(filename).read_text(encoding="utf-8")
+              for token in required:
+                  if token not in source:
+                      failures.append(f"{filename}: missing invariant {token!r}")
+          if failures:
+              raise SystemExit("\n".join(failures))
+          print("Rocket recovery, launch rollback, bounded room scan, and oxygen refill guards are present.")
+          PY
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
