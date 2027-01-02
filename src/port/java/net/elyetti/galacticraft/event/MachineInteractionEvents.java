@@ -26,6 +26,10 @@ public final class MachineInteractionEvents {
                 && !(machine instanceof SolarPanelBlockEntity)
                 && !(machine instanceof RocketLaunchPadBlockEntity)) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        // Keep item-on-block interactions available for installing rockets and refueling.
+        if (!event.getItemStack().isEmpty()) return;
+        // A normal empty-hand click launches a ready rocket; sneak-right-click opens its status screen.
+        if (machine instanceof RocketLaunchPadBlockEntity && !player.isShiftKeyDown()) return;
 
         String titleKey = machine instanceof OxygenGeneratorBlockEntity
                 ? "screen.galacticraft.oxygen_generator"
