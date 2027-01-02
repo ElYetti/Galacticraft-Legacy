@@ -82,6 +82,8 @@ jobs:
                   "MAX_ROOM_BLOCKS = 512",
                   "!level.hasChunkAt(next)",
                   "level.getGameTime() >= room.expiresAt()",
+                  "ExplosionEvent.Detonate",
+                  "ROOM_CACHE.clear();",
               ],
               "src/port/java/net/elyetti/galacticraft/block/RocketLaunchPadBlock.java": [
                   "launchPad.addFuel(RocketLaunchPadBlockEntity.FUEL_PER_CANISTER)",
@@ -114,3 +116,5 @@ jobs:
 # Include the oxygen tank refill cadence regression fix.
 
 # Run the gameplay safety invariant checks on this revision.
+
+# Guard against stale room pressure after explosion-driven wall removal.
