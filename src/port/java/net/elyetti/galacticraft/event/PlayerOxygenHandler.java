@@ -46,7 +46,11 @@ public final class PlayerOxygenHandler {
             if (roomSuppliedOxygen) oxygen++;
         }
 
-        if (!roomSuppliedOxygen && oxygen <= TANK_REFILL_AMOUNT) {
+        // Tanks are sampled once per second, not every game tick. Without this
+        // cadence a low tank would be drained repeatedly while oxygen is below
+        // the refill threshold, wasting its contents in a fraction of a second.
+        if (!roomSuppliedOxygen && player.tickCount % 20 == 0
+                && oxygen <= TANK_REFILL_AMOUNT) {
             int supplied = consumeFromInventory(player, TANK_REFILL_AMOUNT);
             oxygen = Math.min(PLAYER_OXYGEN_CAPACITY, oxygen + supplied);
         }
