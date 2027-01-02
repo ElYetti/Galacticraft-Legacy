@@ -1,4 +1,5 @@
 name: Build Galacticraft 1.21.4
+# Validates the Forge 54 / Java 21 port and packages its alpha JAR.
 on:
   push:
     branches: [ "port/1.21.4-expanded" ]
