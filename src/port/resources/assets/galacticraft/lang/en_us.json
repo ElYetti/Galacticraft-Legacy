@@ -39,5 +39,9 @@
   "message.galacticraft.launch_failed": "The rocket could not be spawned; fuel was refunded",
   "hud.galacticraft.pressurized": "Room pressurized",
   "hud.galacticraft.suit": "Suit oxygen",
-  "message.galacticraft.unsupported_dimension": "Tier 1 rockets can only launch from the Overworld or the Moon"
+  "message.galacticraft.unsupported_dimension": "Tier 1 rockets can only launch from the Overworld or the Moon",
+  "screen.galacticraft.energy_storage": "Energy Storage",
+  "screen.galacticraft.oxygen_generator": "Oxygen Generator",
+  "screen.galacticraft.energy": "Energy: %1$s%%",
+  "screen.galacticraft.oxygen": "Oxygen: %1$s%%"
 }
