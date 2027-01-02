@@ -44,5 +44,9 @@
   "screen.galacticraft.oxygen_generator": "Oxygen Generator",
   "screen.galacticraft.energy": "Energy: %1$s / %2$s FE (%3$s%%)",
   "screen.galacticraft.oxygen": "Oxygen: %1$s / %2$s (%3$s%%)",
-  "screen.galacticraft.solar_panel": "Solar Panel"
+  "screen.galacticraft.solar_panel": "Solar Panel",
+  "screen.galacticraft.rocket_launch_pad": "Launch Pad Status",
+  "screen.galacticraft.fuel": "Fuel: %1$s / %2$s (%3$s%%)",
+  "screen.galacticraft.rocket_installed": "Rocket installed: Yes",
+  "screen.galacticraft.rocket_missing": "Rocket installed: No"
 }
