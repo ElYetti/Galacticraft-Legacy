@@ -39,5 +39,9 @@
   "message.galacticraft.launch_failed": "No se pudo generar el cohete; se devolvió el combustible",
   "hud.galacticraft.pressurized": "Habitación presurizada",
   "hud.galacticraft.suit": "Oxígeno del traje",
-  "message.galacticraft.unsupported_dimension": "Los cohetes de nivel 1 solo pueden despegar desde el Mundo principal o la Luna"
+  "message.galacticraft.unsupported_dimension": "Los cohetes de nivel 1 solo pueden despegar desde el Mundo principal o la Luna",
+  "screen.galacticraft.energy_storage": "Batería de energía",
+  "screen.galacticraft.oxygen_generator": "Generador de oxígeno",
+  "screen.galacticraft.energy": "Energía: %1$s%%",
+  "screen.galacticraft.oxygen": "Oxígeno: %1$s%%"
 }
