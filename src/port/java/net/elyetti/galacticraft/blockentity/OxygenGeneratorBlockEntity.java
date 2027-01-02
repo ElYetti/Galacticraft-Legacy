@@ -24,7 +24,7 @@ public final class OxygenGeneratorBlockEntity extends BlockEntity {
     private int storedOxygen;
     private int productionTicks;
     private final GeneratorEnergyStorage energyStorage = new GeneratorEnergyStorage();
-    private final LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
+    private LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
 
     public OxygenGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.OXYGEN_GENERATOR.get(), pos, state);
@@ -78,6 +78,15 @@ public final class OxygenGeneratorBlockEntity extends BlockEntity {
     public void invalidateCaps() {
         super.invalidateCaps();
         energyCapability.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        // Forge invalidates capabilities when a block entity unloads. Recreate
+        // the wrapper on reload so energy cables can connect again after chunks
+        // are unloaded and loaded.
+        energyCapability = LazyOptional.of(() -> energyStorage);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state,
