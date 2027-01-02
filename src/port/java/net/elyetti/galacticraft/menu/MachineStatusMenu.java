@@ -2,6 +2,7 @@ package net.elyetti.galacticraft.menu;
 
 import net.elyetti.galacticraft.blockentity.EnergyStorageBlockEntity;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.elyetti.galacticraft.blockentity.RocketLaunchPadBlockEntity;
 import net.elyetti.galacticraft.blockentity.SolarPanelBlockEntity;
 import net.elyetti.galacticraft.registry.ModMenus;
 import net.minecraft.core.BlockPos;
@@ -25,7 +26,7 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     }
 
     private MachineStatusMenu(int containerId, Inventory inventory, ClientInit init) {
-        this(containerId, inventory, init.pos(), new SimpleContainerData(7));
+        this(containerId, inventory, init.pos(), new SimpleContainerData(9));
     }
 
     public MachineStatusMenu(int containerId, Inventory inventory, BlockEntity machine) {
@@ -49,20 +50,26 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
                 int energy = energyStored(machine);
                 int oxygen = machine instanceof OxygenGeneratorBlockEntity generator
                         ? generator.getStoredOxygen() : 0;
+                int fuel = machine instanceof RocketLaunchPadBlockEntity launchPad
+                        ? launchPad.getStoredFuel() : 0;
                 return switch (index) {
                     case 0 -> percent(energy, energyCapacity(machine));
                     case 1 -> percent(oxygen, OxygenGeneratorBlockEntity.OXYGEN_CAPACITY);
                     case 2 -> machine instanceof OxygenGeneratorBlockEntity ? 1
-                            : machine instanceof SolarPanelBlockEntity ? 2 : 0;
+                            : machine instanceof SolarPanelBlockEntity ? 2
+                            : machine instanceof RocketLaunchPadBlockEntity ? 3 : 0;
                     case 3 -> energy & DATA_PART_MASK;
                     case 4 -> energy >>> DATA_PART_BITS;
                     case 5 -> oxygen & DATA_PART_MASK;
                     case 6 -> oxygen >>> DATA_PART_BITS;
+                    case 7 -> fuel;
+                    case 8 -> machine instanceof RocketLaunchPadBlockEntity launchPad
+                            && launchPad.hasRocketLoaded() ? 1 : 0;
                     default -> 0;
                 };
             }
             @Override public void set(int index, int value) {}
-            @Override public int getCount() { return 7; }
+            @Override public int getCount() { return 9; }
         };
     }
 
@@ -98,8 +105,13 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     public int getOxygenCapacity() { return OxygenGeneratorBlockEntity.OXYGEN_CAPACITY; }
     public int getEnergyPercent() { return data.get(0); }
     public int getOxygenPercent() { return data.get(1); }
+    public int getFuelStored() { return data.get(7); }
+    public int getFuelCapacity() { return RocketLaunchPadBlockEntity.FUEL_CAPACITY; }
+    public int getFuelPercent() { return percent(getFuelStored(), getFuelCapacity()); }
+    public boolean hasRocketLoaded() { return data.get(8) == 1; }
     public boolean isOxygenGenerator() { return data.get(2) == 1; }
     public boolean isSolarPanel() { return data.get(2) == 2; }
+    public boolean isLaunchPad() { return data.get(2) == 3; }
 
     @Override
     public boolean stillValid(Player player) {
