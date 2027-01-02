@@ -3,6 +3,7 @@ package net.elyetti.galacticraft.menu;
 import net.elyetti.galacticraft.blockentity.EnergyStorageBlockEntity;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
 import net.elyetti.galacticraft.registry.ModMenus;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -10,15 +11,17 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.core.BlockPos;
 
 public final class MachineStatusMenu extends AbstractContainerMenu {
     private final BlockPos pos;
     private final ContainerData data;
 
     public MachineStatusMenu(int containerId, Inventory inventory, FriendlyByteBuf buffer) {
-        this(containerId, inventory, buffer.readBlockPos(), inventory.player.level().getBlockEntity(
-                buffer.getByteBuf().readerIndex() >= 0 ? BlockPos.ZERO : BlockPos.ZERO), new SimpleContainerData(3));
+        this(containerId, inventory, readClientInit(inventory, buffer));
+    }
+
+    private MachineStatusMenu(int containerId, Inventory inventory, ClientInit init) {
+        this(containerId, inventory, init.pos(), init.machine(), new SimpleContainerData(3));
     }
 
     public MachineStatusMenu(int containerId, Inventory inventory, BlockEntity machine) {
@@ -31,6 +34,11 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.data = data;
         this.addDataSlots(data);
+    }
+
+    private static ClientInit readClientInit(Inventory inventory, FriendlyByteBuf buffer) {
+        BlockPos pos = buffer.readBlockPos();
+        return new ClientInit(pos, inventory.player.level().getBlockEntity(pos));
     }
 
     private static ContainerData createData(BlockEntity machine) {
@@ -54,13 +62,12 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     }
 
     private static int percent(int value, int capacity) {
-        return capacity <= 0 ? 0 : Math.max(0, Math.min(100, value * 100 / capacity));
+        return capacity <= 0 ? 0 : Math.max(0, Math.min(100, (int) ((long) value * 100L / capacity)));
     }
 
     public int getEnergyPercent() { return data.get(0); }
     public int getOxygenPercent() { return data.get(1); }
     public boolean isOxygenGenerator() { return data.get(2) == 1; }
-    public BlockPos getBlockPos() { return pos; }
 
     @Override
     public boolean stillValid(Player player) {
@@ -72,4 +79,6 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     public net.minecraft.world.item.ItemStack quickMoveStack(Player player, int index) {
         return net.minecraft.world.item.ItemStack.EMPTY;
     }
+
+    private record ClientInit(BlockPos pos, BlockEntity machine) {}
 }
