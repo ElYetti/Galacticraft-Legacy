@@ -52,7 +52,8 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
                 return switch (index) {
                     case 0 -> percent(energy, energyCapacity(machine));
                     case 1 -> percent(oxygen, OxygenGeneratorBlockEntity.OXYGEN_CAPACITY);
-                    case 2 -> machine instanceof OxygenGeneratorBlockEntity ? 1 : 0;
+                    case 2 -> machine instanceof OxygenGeneratorBlockEntity ? 1
+                            : machine instanceof SolarPanelBlockEntity ? 2 : 0;
                     case 3 -> energy & DATA_PART_MASK;
                     case 4 -> energy >>> DATA_PART_BITS;
                     case 5 -> oxygen & DATA_PART_MASK;
