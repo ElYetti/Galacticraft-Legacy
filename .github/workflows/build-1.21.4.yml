@@ -112,3 +112,5 @@ jobs:
           if-no-files-found: error
 # Keep the rocket interaction regression covered by the 1.21.4 build.
 # Include the oxygen tank refill cadence regression fix.
+
+# Run the gameplay safety invariant checks on this revision.
