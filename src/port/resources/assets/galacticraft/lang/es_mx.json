@@ -44,5 +44,9 @@
   "screen.galacticraft.oxygen_generator": "Generador de oxígeno",
   "screen.galacticraft.energy": "Energía: %1$s / %2$s FE (%3$s%%)",
   "screen.galacticraft.oxygen": "Oxígeno: %1$s / %2$s (%3$s%%)",
-  "screen.galacticraft.solar_panel": "Panel solar"
+  "screen.galacticraft.solar_panel": "Panel solar",
+  "screen.galacticraft.rocket_launch_pad": "Estado de la plataforma",
+  "screen.galacticraft.fuel": "Combustible: %1$s / %2$s (%3$s%%)",
+  "screen.galacticraft.rocket_installed": "Cohete instalado: Sí",
+  "screen.galacticraft.rocket_missing": "Cohete instalado: No"
 }
