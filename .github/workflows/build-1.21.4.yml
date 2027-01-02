@@ -29,6 +29,43 @@ jobs:
         run: gradle --version
       - name: Build mod
         run: gradle build --no-daemon --stacktrace
+      - name: Validate JAR and JSON resources
+        shell: bash
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+          import sys
+          import zipfile
+
+          jars = glob.glob("build/libs/*.jar")
+          if len(jars) != 1:
+              sys.exit(f"Expected exactly one mod JAR, found {len(jars)}: {jars}")
+
+          jar_path = jars[0]
+          with zipfile.ZipFile(jar_path) as jar:
+              names = set(jar.namelist())
+              required = {
+                  "META-INF/mods.toml",
+                  "net/elyetti/galacticraft/Galacticraft.class",
+                  "assets/galacticraft/lang/es_mx.json",
+                  "data/galacticraft/dimension/moon.json",
+                  "data/galacticraft/worldgen/biome/moon.json",
+              }
+              missing = sorted(required - names)
+              if missing:
+                  sys.exit("Missing required JAR entries: " + ", ".join(missing))
+
+              json_files = sorted(name for name in names if name.endswith(".json"))
+              for name in json_files:
+                  try:
+                      json.loads(jar.read(name))
+                  except Exception as exc:
+                      sys.exit(f"Invalid JSON in {name}: {exc}")
+
+              print(f"Validated {len(json_files)} JSON resources in {jar_path}")
+              print("Required mod metadata, main class, Spanish language file, and Moon data are present.")
+          PY
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
