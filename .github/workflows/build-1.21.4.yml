@@ -74,3 +74,4 @@ jobs:
           name: Galacticraft-1.21.4-alpha
           path: build/libs/*.jar
           if-no-files-found: error
+# Keep the rocket interaction regression covered by the 1.21.4 build.
