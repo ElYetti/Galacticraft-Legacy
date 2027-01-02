@@ -2,6 +2,7 @@ package net.elyetti.galacticraft.menu;
 
 import net.elyetti.galacticraft.blockentity.EnergyStorageBlockEntity;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.elyetti.galacticraft.blockentity.SolarPanelBlockEntity;
 import net.elyetti.galacticraft.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -20,7 +21,7 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public MachineStatusMenu(int containerId, Inventory inventory, FriendlyByteBuf buffer) {
-        this(containerId, inventory, readClientInit(inventory, buffer));
+        this(containerId, inventory, readClientInit(buffer));
     }
 
     private MachineStatusMenu(int containerId, Inventory inventory, ClientInit init) {
@@ -38,7 +39,7 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
         this.addDataSlots(data);
     }
 
-    private static ClientInit readClientInit(Inventory inventory, FriendlyByteBuf buffer) {
+    private static ClientInit readClientInit(FriendlyByteBuf buffer) {
         return new ClientInit(buffer.readBlockPos());
     }
 
@@ -67,12 +68,14 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     private static int energyStored(BlockEntity machine) {
         if (machine instanceof EnergyStorageBlockEntity battery) return battery.getEnergyStored();
         if (machine instanceof OxygenGeneratorBlockEntity generator) return generator.getEnergyStored();
+        if (machine instanceof SolarPanelBlockEntity panel) return panel.getEnergyStored();
         return 0;
     }
 
     private static int energyCapacity(BlockEntity machine) {
         if (machine instanceof EnergyStorageBlockEntity battery) return battery.getMaxEnergyStored();
         if (machine instanceof OxygenGeneratorBlockEntity generator) return generator.getMaxEnergyStored();
+        if (machine instanceof SolarPanelBlockEntity) return SolarPanelBlockEntity.ENERGY_CAPACITY;
         return 0;
     }
 
@@ -86,12 +89,16 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
 
     public int getEnergyStored() { return unpack(3, 4); }
     public int getOxygenStored() { return unpack(5, 6); }
-    public int getEnergyCapacity() { return isOxygenGenerator()
-            ? OxygenGeneratorBlockEntity.ENERGY_CAPACITY : EnergyStorageBlockEntity.ENERGY_CAPACITY; }
+    public int getEnergyCapacity() {
+        if (isOxygenGenerator()) return OxygenGeneratorBlockEntity.ENERGY_CAPACITY;
+        if (isSolarPanel()) return SolarPanelBlockEntity.ENERGY_CAPACITY;
+        return EnergyStorageBlockEntity.ENERGY_CAPACITY;
+    }
     public int getOxygenCapacity() { return OxygenGeneratorBlockEntity.OXYGEN_CAPACITY; }
     public int getEnergyPercent() { return data.get(0); }
     public int getOxygenPercent() { return data.get(1); }
     public boolean isOxygenGenerator() { return data.get(2) == 1; }
+    public boolean isSolarPanel() { return data.get(2) == 2; }
 
     @Override
     public boolean stillValid(Player player) {

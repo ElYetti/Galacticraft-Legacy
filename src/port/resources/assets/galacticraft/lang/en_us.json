@@ -43,5 +43,6 @@
   "screen.galacticraft.energy_storage": "Energy Storage",
   "screen.galacticraft.oxygen_generator": "Oxygen Generator",
   "screen.galacticraft.energy": "Energy: %1$s / %2$s FE (%3$s%%)",
-  "screen.galacticraft.oxygen": "Oxygen: %1$s / %2$s (%3$s%%)"
+  "screen.galacticraft.oxygen": "Oxygen: %1$s / %2$s (%3$s%%)",
+  "screen.galacticraft.solar_panel": "Solar Panel"
 }

@@ -2,8 +2,8 @@ package net.elyetti.galacticraft.event;
 
 import net.elyetti.galacticraft.blockentity.EnergyStorageBlockEntity;
 import net.elyetti.galacticraft.blockentity.OxygenGeneratorBlockEntity;
+import net.elyetti.galacticraft.blockentity.SolarPanelBlockEntity;
 import net.elyetti.galacticraft.menu.MachineStatusMenu;
-import net.elyetti.galacticraft.registry.ModMenus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,11 +21,15 @@ public final class MachineInteractionEvents {
         if (event.getLevel().isClientSide) return;
         BlockEntity machine = event.getLevel().getBlockEntity(event.getPos());
         if (!(machine instanceof EnergyStorageBlockEntity)
-                && !(machine instanceof OxygenGeneratorBlockEntity)) return;
+                && !(machine instanceof OxygenGeneratorBlockEntity)
+                && !(machine instanceof SolarPanelBlockEntity)) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        Component title = Component.translatable(machine instanceof OxygenGeneratorBlockEntity
-                ? "screen.galacticraft.oxygen_generator" : "screen.galacticraft.energy_storage");
+        String titleKey = machine instanceof OxygenGeneratorBlockEntity
+                ? "screen.galacticraft.oxygen_generator"
+                : machine instanceof SolarPanelBlockEntity
+                ? "screen.galacticraft.solar_panel" : "screen.galacticraft.energy_storage";
+        Component title = Component.translatable(titleKey);
         player.openMenu(new SimpleMenuProvider(
                 (id, inventory, viewer) -> new MachineStatusMenu(id, inventory, machine), title),
                 buffer -> buffer.writeBlockPos(event.getPos()));
