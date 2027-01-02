@@ -25,6 +25,10 @@ public final class SolarPanelBlockEntity extends BlockEntity {
         super(ModBlockEntities.SOLAR_PANEL.get(), pos, state);
     }
 
+    public int getEnergyStored() {
+        return energyStorage.getEnergyStored();
+    }
+
     public static void serverTick(Level level, BlockPos pos, SolarPanelBlockEntity panel) {
         if (level.isClientSide) return;
 
