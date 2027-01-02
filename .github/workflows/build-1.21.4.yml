@@ -78,6 +78,10 @@ jobs:
                   "player.tickCount % 20 == 0",
                   "consumeFromInventory(player, TANK_REFILL_AMOUNT)",
               ],
+              "src/port/java/net/elyetti/galacticraft/blockentity/OxygenGeneratorBlockEntity.java": [
+                  "public void reviveCaps()",
+                  "energyCapability = LazyOptional.of(() -> energyStorage)",
+              ],
               "src/port/java/net/elyetti/galacticraft/oxygen/RoomOxygenManager.java": [
                   "MAX_ROOM_BLOCKS = 512",
                   "!level.hasChunkAt(next)",
@@ -118,3 +122,5 @@ jobs:
 # Run the gameplay safety invariant checks on this revision.
 
 # Guard against stale room pressure after explosion-driven wall removal.
+
+# Check that the oxygen generator energy capability is recreated after chunk reload.
