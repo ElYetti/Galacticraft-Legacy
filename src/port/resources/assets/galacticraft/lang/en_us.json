@@ -42,6 +42,6 @@
   "message.galacticraft.unsupported_dimension": "Tier 1 rockets can only launch from the Overworld or the Moon",
   "screen.galacticraft.energy_storage": "Energy Storage",
   "screen.galacticraft.oxygen_generator": "Oxygen Generator",
-  "screen.galacticraft.energy": "Energy: %1$s%%",
-  "screen.galacticraft.oxygen": "Oxygen: %1$s%%"
+  "screen.galacticraft.energy": "Energy: %1$s / %2$s FE (%3$s%%)",
+  "screen.galacticraft.oxygen": "Oxygen: %1$s / %2$s (%3$s%%)"
 }

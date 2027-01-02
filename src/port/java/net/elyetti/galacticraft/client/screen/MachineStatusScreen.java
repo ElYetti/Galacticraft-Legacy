@@ -9,9 +9,8 @@ import net.minecraft.world.entity.player.Inventory;
 public final class MachineStatusScreen extends AbstractContainerScreen<MachineStatusMenu> {
     public MachineStatusScreen(MachineStatusMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageWidth = 176;
+        this.imageWidth = 190;
         this.imageHeight = 112;
-        this.inventoryLabelY = 200;
     }
 
     @Override
@@ -20,13 +19,14 @@ public final class MachineStatusScreen extends AbstractContainerScreen<MachineSt
         int top = this.topPos;
         graphics.fill(left, top, left + imageWidth, top + imageHeight, 0xFF171D29);
         graphics.fill(left + 6, top + 6, left + imageWidth - 6, top + 30, 0xFF26384B);
-        graphics.fill(left + 10, top + 48, left + 166, top + 60, 0xFF303B49);
-        graphics.fill(left + 10, top + 48, left + 10 + (int) (156 * menu.getEnergyPercent() / 100.0F),
+        graphics.fill(left + 10, top + 48, left + imageWidth - 10, top + 60, 0xFF303B49);
+        graphics.fill(left + 10, top + 48,
+                left + 10 + (int) ((imageWidth - 20) * menu.getEnergyPercent() / 100.0F),
                 top + 60, 0xFF35B6D6);
         if (menu.isOxygenGenerator()) {
-            graphics.fill(left + 10, top + 78, left + 166, top + 90, 0xFF303B49);
+            graphics.fill(left + 10, top + 78, left + imageWidth - 10, top + 90, 0xFF303B49);
             graphics.fill(left + 10, top + 78,
-                    left + 10 + (int) (156 * menu.getOxygenPercent() / 100.0F),
+                    left + 10 + (int) ((imageWidth - 20) * menu.getOxygenPercent() / 100.0F),
                     top + 90, 0xFF63C98B);
         }
     }
@@ -35,10 +35,11 @@ public final class MachineStatusScreen extends AbstractContainerScreen<MachineSt
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 10, 14, 0xFFFFFF, false);
         graphics.drawString(font, Component.translatable("screen.galacticraft.energy",
-                menu.getEnergyPercent()), 10, 36, 0xDCE7F2, false);
+                menu.getEnergyStored(), menu.getEnergyCapacity(), menu.getEnergyPercent()), 10, 36, 0xDCE7F2, false);
         if (menu.isOxygenGenerator()) {
             graphics.drawString(font, Component.translatable("screen.galacticraft.oxygen",
-                    menu.getOxygenPercent()), 10, 66, 0xDCE7F2, false);
+                    menu.getOxygenStored(), menu.getOxygenCapacity(), menu.getOxygenPercent()),
+                    10, 66, 0xDCE7F2, false);
         }
     }
 

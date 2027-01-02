@@ -13,6 +13,9 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public final class MachineStatusMenu extends AbstractContainerMenu {
+    private static final int DATA_PART_BITS = 15;
+    private static final int DATA_PART_MASK = (1 << DATA_PART_BITS) - 1;
+
     private final BlockPos pos;
     private final ContainerData data;
 
@@ -21,15 +24,14 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     }
 
     private MachineStatusMenu(int containerId, Inventory inventory, ClientInit init) {
-        this(containerId, inventory, init.pos(), init.machine(), new SimpleContainerData(3));
+        this(containerId, inventory, init.pos(), new SimpleContainerData(7));
     }
 
     public MachineStatusMenu(int containerId, Inventory inventory, BlockEntity machine) {
-        this(containerId, inventory, machine.getBlockPos(), machine, createData(machine));
+        this(containerId, inventory, machine.getBlockPos(), createData(machine));
     }
 
-    private MachineStatusMenu(int containerId, Inventory inventory, BlockPos pos,
-                              BlockEntity machine, ContainerData data) {
+    private MachineStatusMenu(int containerId, Inventory inventory, BlockPos pos, ContainerData data) {
         super(ModMenus.MACHINE_STATUS.get(), containerId);
         this.pos = pos;
         this.data = data;
@@ -37,34 +39,56 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
     }
 
     private static ClientInit readClientInit(Inventory inventory, FriendlyByteBuf buffer) {
-        BlockPos pos = buffer.readBlockPos();
-        return new ClientInit(pos, inventory.player.level().getBlockEntity(pos));
+        return new ClientInit(buffer.readBlockPos());
     }
 
     private static ContainerData createData(BlockEntity machine) {
         return new ContainerData() {
             @Override public int get(int index) {
-                if (index == 0 && machine instanceof EnergyStorageBlockEntity battery) {
-                    return percent(battery.getEnergyStored(), battery.getMaxEnergyStored());
-                }
-                if (index == 0 && machine instanceof OxygenGeneratorBlockEntity generator) {
-                    return percent(generator.getEnergyStored(), generator.getMaxEnergyStored());
-                }
-                if (index == 1 && machine instanceof OxygenGeneratorBlockEntity generator) {
-                    return percent(generator.getStoredOxygen(), generator.getOxygenCapacity());
-                }
-                if (index == 2) return machine instanceof OxygenGeneratorBlockEntity ? 1 : 0;
-                return 0;
+                int energy = energyStored(machine);
+                int oxygen = machine instanceof OxygenGeneratorBlockEntity generator
+                        ? generator.getStoredOxygen() : 0;
+                return switch (index) {
+                    case 0 -> percent(energy, energyCapacity(machine));
+                    case 1 -> percent(oxygen, OxygenGeneratorBlockEntity.OXYGEN_CAPACITY);
+                    case 2 -> machine instanceof OxygenGeneratorBlockEntity ? 1 : 0;
+                    case 3 -> energy & DATA_PART_MASK;
+                    case 4 -> energy >>> DATA_PART_BITS;
+                    case 5 -> oxygen & DATA_PART_MASK;
+                    case 6 -> oxygen >>> DATA_PART_BITS;
+                    default -> 0;
+                };
             }
             @Override public void set(int index, int value) {}
-            @Override public int getCount() { return 3; }
+            @Override public int getCount() { return 7; }
         };
+    }
+
+    private static int energyStored(BlockEntity machine) {
+        if (machine instanceof EnergyStorageBlockEntity battery) return battery.getEnergyStored();
+        if (machine instanceof OxygenGeneratorBlockEntity generator) return generator.getEnergyStored();
+        return 0;
+    }
+
+    private static int energyCapacity(BlockEntity machine) {
+        if (machine instanceof EnergyStorageBlockEntity battery) return battery.getMaxEnergyStored();
+        if (machine instanceof OxygenGeneratorBlockEntity generator) return generator.getMaxEnergyStored();
+        return 0;
     }
 
     private static int percent(int value, int capacity) {
         return capacity <= 0 ? 0 : Math.max(0, Math.min(100, (int) ((long) value * 100L / capacity)));
     }
 
+    private int unpack(int lowIndex, int highIndex) {
+        return data.get(lowIndex) | (data.get(highIndex) << DATA_PART_BITS);
+    }
+
+    public int getEnergyStored() { return unpack(3, 4); }
+    public int getOxygenStored() { return unpack(5, 6); }
+    public int getEnergyCapacity() { return isOxygenGenerator()
+            ? OxygenGeneratorBlockEntity.ENERGY_CAPACITY : EnergyStorageBlockEntity.ENERGY_CAPACITY; }
+    public int getOxygenCapacity() { return OxygenGeneratorBlockEntity.OXYGEN_CAPACITY; }
     public int getEnergyPercent() { return data.get(0); }
     public int getOxygenPercent() { return data.get(1); }
     public boolean isOxygenGenerator() { return data.get(2) == 1; }
@@ -80,5 +104,5 @@ public final class MachineStatusMenu extends AbstractContainerMenu {
         return net.minecraft.world.item.ItemStack.EMPTY;
     }
 
-    private record ClientInit(BlockPos pos, BlockEntity machine) {}
+    private record ClientInit(BlockPos pos) {}
 }
